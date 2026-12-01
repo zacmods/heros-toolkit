@@ -1,0 +1,9 @@
+{
+	"model": {
+		"type": "minecraft:condition",
+		"property": "minecraft:has_component",
+		"component": "heros_toolkit:travel_mode",
+		"on_true": { "type": "minecraft:model", "model": "heros_toolkit:item/hookshot_travel" },
+		"on_false": { "type": "minecraft:model", "model": "heros_toolkit:item/hookshot" }
+	}
+}

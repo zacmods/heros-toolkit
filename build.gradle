@@ -15,7 +15,7 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		"hookshot" {
+		"heros_toolkit" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}

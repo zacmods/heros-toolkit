@@ -1,0 +1,76 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "heros_toolkit:item/hookshot"
+	},
+	"display": {
+		"firstperson_righthand": {
+			"rotation": [
+				140,
+				90,
+				-100
+			],
+			"translation": [
+				-1.5,
+				5.0,
+				1.13
+			],
+			"scale": [
+				0.68,
+				0.68,
+				0.68
+			]
+		},
+		"firstperson_lefthand": {
+			"rotation": [
+				-80,
+				-90,
+				-120
+			],
+			"translation": [
+				-1.5,
+				5.0,
+				1.13
+			],
+			"scale": [
+				0.68,
+				0.68,
+				0.68
+			]
+		},
+		"thirdperson_righthand": {
+			"rotation": [
+				-180,
+				90,
+				-145
+			],
+			"translation": [
+				0,
+				4,
+				0.5
+			],
+			"scale": [
+				0.85,
+				0.85,
+				0.85
+			]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [
+				0,
+				-90,
+				-35
+			],
+			"translation": [
+				0,
+				4,
+				0.5
+			],
+			"scale": [
+				0.85,
+				0.85,
+				0.85
+			]
+		}
+	}
+}

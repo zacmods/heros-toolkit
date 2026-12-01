@@ -1,0 +1,20 @@
+{
+	"anvil_cost": 2,
+	"description": {
+		"translate": "enchantment.heros_toolkit.sowing"
+	},
+	"max_cost": {
+		"base": 55,
+		"per_level_above_first": 12
+	},
+	"max_level": 2,
+	"min_cost": {
+		"base": 5,
+		"per_level_above_first": 12
+	},
+	"slots": [
+		"hand"
+	],
+	"supported_items": "#heros_toolkit:enchantable/slingshot",
+	"weight": 5
+}

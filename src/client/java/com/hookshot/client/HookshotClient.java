@@ -27,18 +27,18 @@ public class HookshotClient implements ClientModInitializer {
 	private static void addHowToUse(ItemStack stack, List<Component> lines) {
 		if (stack.is(HookshotMod.HOOKSHOT)) {
 			boolean travel = HookshotItem.isTravelMode(stack);
-			lines.add(gray("tooltip.hookshot.hookshot.fire"));
-			lines.add(gray("tooltip.hookshot.hookshot.switch"));
-			lines.add(Component.translatable("tooltip.hookshot.hookshot.mode",
-					Component.translatable(travel ? "tooltip.hookshot.mode.travel" : "tooltip.hookshot.mode.fetch")
+			lines.add(gray("tooltip.heros_toolkit.hookshot.fire"));
+			lines.add(gray("tooltip.heros_toolkit.hookshot.switch"));
+			lines.add(Component.translatable("tooltip.heros_toolkit.hookshot.mode",
+					Component.translatable(travel ? "tooltip.heros_toolkit.mode.travel" : "tooltip.heros_toolkit.mode.fetch")
 							.withStyle(travel ? ChatFormatting.AQUA : ChatFormatting.RED))
 					.withStyle(ChatFormatting.GRAY));
 		} else if (stack.is(HookshotMod.BOOMERANG)) {
-			lines.add(gray("tooltip.hookshot.boomerang.use"));
-			lines.add(gray("tooltip.hookshot.boomerang.info"));
+			lines.add(gray("tooltip.heros_toolkit.boomerang.use"));
+			lines.add(gray("tooltip.heros_toolkit.boomerang.info"));
 		} else if (stack.is(HookshotMod.SLINGSHOT)) {
-			lines.add(gray("tooltip.hookshot.slingshot.use"));
-			lines.add(gray("tooltip.hookshot.slingshot.ammo"));
+			lines.add(gray("tooltip.heros_toolkit.slingshot.use"));
+			lines.add(gray("tooltip.heros_toolkit.slingshot.ammo"));
 		}
 	}
 

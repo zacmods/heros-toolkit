@@ -1,0 +1,187 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:book",
+		"minecraft:tripwire_hook"
+	],
+	"result": {
+		"id": "minecraft:written_book",
+		"components": {
+			"minecraft:written_book_content": {
+				"title": "Hero's Toolkit Guide",
+				"author": "ZacMods",
+				"pages": [
+					{
+						"raw": [
+							"",
+							{
+								"translate": "book.heros_toolkit.guide.1.title",
+								"bold": true,
+								"color": "dark_blue"
+							},
+							"\n\n",
+							{
+								"translate": "book.heros_toolkit.guide.1.body"
+							}
+						]
+					},
+					{
+						"raw": [
+							"",
+							{
+								"translate": "book.heros_toolkit.guide.2.title",
+								"bold": true,
+								"color": "dark_blue"
+							},
+							"\n\n",
+							{
+								"translate": "book.heros_toolkit.guide.2.body"
+							}
+						]
+					},
+					{
+						"raw": [
+							"",
+							{
+								"translate": "book.heros_toolkit.guide.3.title",
+								"bold": true,
+								"color": "dark_blue"
+							},
+							"\n\n",
+							{
+								"translate": "book.heros_toolkit.guide.3.body"
+							}
+						]
+					},
+					{
+						"raw": [
+							"",
+							{
+								"translate": "book.heros_toolkit.guide.4.title",
+								"bold": true,
+								"color": "dark_blue"
+							},
+							"\n\n",
+							{
+								"translate": "book.heros_toolkit.guide.4.body"
+							}
+						]
+					},
+					{
+						"raw": [
+							"",
+							{
+								"translate": "book.heros_toolkit.guide.5.title",
+								"bold": true,
+								"color": "dark_blue"
+							},
+							"\n\n",
+							{
+								"translate": "book.heros_toolkit.guide.5.body"
+							}
+						]
+					},
+					{
+						"raw": [
+							"",
+							{
+								"translate": "book.heros_toolkit.guide.6.title",
+								"bold": true,
+								"color": "dark_blue"
+							},
+							"\n\n",
+							{
+								"translate": "book.heros_toolkit.guide.6.body"
+							}
+						]
+					},
+					{
+						"raw": [
+							"",
+							{
+								"translate": "book.heros_toolkit.guide.7.title",
+								"bold": true,
+								"color": "dark_blue"
+							},
+							"\n\n",
+							{
+								"translate": "book.heros_toolkit.guide.7.body"
+							}
+						]
+					},
+					{
+						"raw": [
+							"",
+							{
+								"translate": "book.heros_toolkit.guide.8.title",
+								"bold": true,
+								"color": "dark_blue"
+							},
+							"\n\n",
+							{
+								"translate": "book.heros_toolkit.guide.8.body"
+							}
+						]
+					},
+					{
+						"raw": [
+							"",
+							{
+								"translate": "book.heros_toolkit.guide.9.title",
+								"bold": true,
+								"color": "dark_blue"
+							},
+							"\n\n",
+							{
+								"translate": "book.heros_toolkit.guide.9.body"
+							}
+						]
+					},
+					{
+						"raw": [
+							"",
+							{
+								"translate": "book.heros_toolkit.guide.10.title",
+								"bold": true,
+								"color": "dark_blue"
+							},
+							"\n\n",
+							{
+								"translate": "book.heros_toolkit.guide.10.body"
+							}
+						]
+					},
+					{
+						"raw": [
+							"",
+							{
+								"translate": "book.heros_toolkit.guide.11.title",
+								"bold": true,
+								"color": "dark_blue"
+							},
+							"\n\n",
+							{
+								"translate": "book.heros_toolkit.guide.11.body"
+							}
+						]
+					},
+					{
+						"raw": [
+							"",
+							{
+								"translate": "book.heros_toolkit.guide.12.title",
+								"bold": true,
+								"color": "dark_blue"
+							},
+							"\n\n",
+							{
+								"translate": "book.heros_toolkit.guide.12.body"
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+}
