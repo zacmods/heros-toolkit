@@ -1,12 +1,12 @@
 {
 	"replace": false,
 	"values": [
-		"hookshot:reach",
-		"hookshot:quick_draw",
-		"hookshot:strong_grip",
-		"hookshot:long_throw",
-		"hookshot:stunning",
-		"hookshot:sowing",
-		"hookshot:snap"
+		"heros_toolkit:reach",
+		"heros_toolkit:quick_draw",
+		"heros_toolkit:strong_grip",
+		"heros_toolkit:long_throw",
+		"heros_toolkit:stunning",
+		"heros_toolkit:sowing",
+		"heros_toolkit:snap"
 	]
 }

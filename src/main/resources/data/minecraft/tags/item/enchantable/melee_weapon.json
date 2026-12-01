@@ -1,7 +1,7 @@
 {
 	"replace": false,
 	"values": [
-		"hookshot:boomerang",
-		"hookshot:slingshot"
+		"heros_toolkit:boomerang",
+		"heros_toolkit:slingshot"
 	]
 }

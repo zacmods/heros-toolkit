@@ -1,0 +1,6 @@
+{
+	"parent": "heros_toolkit:item/hookshot",
+	"textures": {
+		"layer0": "heros_toolkit:item/hookshot_travel"
+	}
+}

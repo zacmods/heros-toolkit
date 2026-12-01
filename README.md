@@ -46,7 +46,7 @@ it goes into your inventory.
 - **Mobs** it passes through take half a heart. Hitting a mob sends it straight back, like in Zelda.
   Each hit costs 1 durability (300 total). With the **Stunning** enchantment, mobs it hits are frozen in place.
 - **Grass, ferns and dead bushes** get sliced as it flies. The list is the block tag
-  `data/hookshot/tags/block/boomerang_cuttable.json`.
+  `data/heros_toolkit/tags/block/boomerang_cuttable.json`.
 - **Dropped items and XP** it touches ride back with it to you.
 - **Walls** make it bounce straight back. It rings bells and triggers target blocks.
 - If you die or leave while it's in the air, it drops on the ground where it is. It's never lost.
@@ -77,7 +77,7 @@ Recipe (shaped): a Y of sticks with a leather pouch between the prongs and strin
     T  S  T      L = Leather
     .  S  .      T = String (2)
 ```
-The ammo list is the item tag `data/hookshot/tags/item/slingshot_ammo.json` (it also picks up seeds from other
+The ammo list is the item tag `data/heros_toolkit/tags/item/slingshot_ammo.json` (it also picks up seeds from other
 mods that use the common `c:seeds` tag).
 
 ## Enchantments
@@ -105,7 +105,7 @@ The slingshot also takes the crossbow's vanilla enchantments, which work on it l
 | Sowing | Slingshot | I–II | Plants a 3×3 (I) or 5×5 (II) patch of farmland, using one more seed from your inventory per extra crop | Enchanting table |
 | Ricochet | Boomerang | I–III | After a hit, bounces to 1–3 more nearby monsters it can see before coming home | Treasure: loot chests and librarians |
 
-Enchantment definitions are data files in `data/hookshot/enchantment/`, so rarity, costs and max levels
+Enchantment definitions are data files in `data/heros_toolkit/enchantment/`, so rarity, costs and max levels
 can be tweaked there (or by a data pack) without touching the code.
 
 ## Bonus: Rupees
@@ -133,8 +133,8 @@ English languages (US, UK, Canada, Australia, New Zealand).
   book covering every item, recipe, enchantment and the rupees. Its unlock triggers when you have a book
   or any of the three tools.
 
-All of this text lives in `src/main/resources/assets/hookshot/lang/en_us.json`: the tooltip lines start with
-`tooltip.hookshot.` and the book pages are `book.hookshot.guide.1.title`/`.body` through `12`. Edit the text
+All of this text lives in `src/main/resources/assets/heros_toolkit/lang/en_us.json`: the tooltip lines start with
+`tooltip.heros_toolkit.` and the book pages are `book.heros_toolkit.guide.1.title`/`.body` through `12`. Edit the text
 there; `\n` starts a new line. A book page holds about 14 lines of ~19 characters.
 
 ## Getting the .jar (no tools to install)
@@ -164,7 +164,7 @@ It must be installed on both the server and the clients for multiplayer.
 
 ## Publishing on Modrinth
 1. Sign in at modrinth.com → **Create a project** → type **Mod**.
-2. Upload `src/main/resources/assets/hookshot/icon.png` as the icon. Write a description (the
+2. Upload `src/main/resources/assets/heros_toolkit/icon.png` as the icon. Write a description (the
    "How it plays" section above works), and add some screenshots of it in action.
 3. **Versions → Create version**: upload the jar, set **Loader: Fabric**, **Game version: 26.3**,
    and add **Fabric API** as a **required** dependency.
@@ -179,9 +179,9 @@ All the gameplay numbers are constants at the top of
 max mob size. Change them and rebuild.
 
 Blocks that should never be grabbable live in the block tag
-`data/hookshot/tags/block/ungrabbable.json` (glass and ice by default). Servers can extend it with a data pack.
+`data/heros_toolkit/tags/block/ungrabbable.json` (glass and ice by default). Servers can extend it with a data pack.
 
-Textures are 16×16 PNGs in `src/main/resources/assets/hookshot/textures/item/`. Replace them freely.
+Textures are 16×16 PNGs in `src/main/resources/assets/heros_toolkit/textures/item/`. Replace them freely.
 
 ## Project layout
 ```

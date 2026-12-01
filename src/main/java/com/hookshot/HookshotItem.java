@@ -52,7 +52,7 @@ public class HookshotItem extends Item {
 				} else {
 					stack.remove(HookshotMod.TRAVEL_MODE);
 				}
-				player.sendOverlayMessage(Component.translatable(nowTravel ? "message.hookshot.mode.travel" : "message.hookshot.mode.fetch"));
+				player.sendOverlayMessage(Component.translatable(nowTravel ? "message.heros_toolkit.mode.travel" : "message.heros_toolkit.mode.fetch"));
 			}
 			return InteractionResult.SUCCESS;
 		}

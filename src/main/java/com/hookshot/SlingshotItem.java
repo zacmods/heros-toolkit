@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Hold right-click to pull back, release to fire a seed. Any item in the hookshot:slingshot_ammo tag
+ * Hold right-click to pull back, release to fire a seed. Any item in the heros_toolkit:slingshot_ammo tag
  * (all vanilla seeds) works as ammo; one seed per shot.
  */
 public class SlingshotItem extends Item {

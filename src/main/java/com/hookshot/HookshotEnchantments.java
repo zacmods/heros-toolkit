@@ -15,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * The mod's enchantments. Their definitions (max level, rarity, which items accept them, enchanting-table
- * and loot/trade availability) live in data/hookshot/enchantment/*.json and the enchantment tags.
+ * and loot/trade availability) live in data/heros_toolkit/enchantment/*.json and the enchantment tags.
  * This class just names them and reads their level off an item.
  */
 public final class HookshotEnchantments {
