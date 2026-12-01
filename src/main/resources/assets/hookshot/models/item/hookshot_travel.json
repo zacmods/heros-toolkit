@@ -1,0 +1,6 @@
+{
+	"parent": "hookshot:item/hookshot",
+	"textures": {
+		"layer0": "hookshot:item/hookshot_travel"
+	}
+}

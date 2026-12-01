@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "hookshot",
+	"version": "${version}",
+	"name": "Hero's Toolkit",
+	"description": "Adventure gear for Minecraft: a hookshot that drags things to you (or zips you to wherever it bites), a boomerang that cuts grass and fetches loot, a seed-firing slingshot that plants crops from afar, eight new enchantments (and support for vanilla ones like Multishot), and emeralds restyled as rupees.",
+	"authors": [
+		"ZacMods"
+	],
+	"contact": {},
+	"license": "MIT",
+	"icon": "assets/hookshot/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.hookshot.HookshotMod"
+		],
+		"client": [
+			"com.hookshot.client.HookshotClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

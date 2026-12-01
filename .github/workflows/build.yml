@@ -1,0 +1,44 @@
+# Builds the mod on every push (or manually from the Actions tab).
+# The finished jar is attached to the run as the "heros-toolkit-jar" artifact.
+
+name: build
+on: [pull_request, push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      # Caches downloaded dependencies between runs, so later builds barely touch Maven Central.
+      - name: setup gradle (with dependency cache)
+        uses: gradle/actions/setup-gradle@v6
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      # Retries if a download server is busy ("429 Too Many Requests") instead of failing outright.
+      # A code error (compile failure) stops right away, since retrying can't fix it.
+      - name: build
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if ./gradlew build 2>&1 | tee build.log; then exit 0; fi
+            if grep -q "Compilation failed" build.log; then
+              echo "Code error - not retrying. Look for the 'error:' lines above."
+              exit 1
+            fi
+            echo "Build attempt $attempt failed; waiting 90 seconds before retrying..."
+            sleep 90
+          done
+          exit 1
+      - name: capture build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: heros-toolkit-jar
+          path: build/libs/
