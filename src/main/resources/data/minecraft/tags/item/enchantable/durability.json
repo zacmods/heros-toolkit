@@ -1,0 +1,8 @@
+{
+	"replace": false,
+	"values": [
+		"hookshot:hookshot",
+		"hookshot:boomerang",
+		"hookshot:slingshot"
+	]
+}

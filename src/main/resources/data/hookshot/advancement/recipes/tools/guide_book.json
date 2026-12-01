@@ -1,0 +1,65 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_the_recipe": {
+			"conditions": {
+				"recipes": "hookshot:guide_book"
+			},
+			"trigger": "minecraft:recipe_unlocked"
+		},
+		"has_book": {
+			"conditions": {
+				"items": [
+					{
+						"items": "minecraft:book"
+					}
+				]
+			},
+			"trigger": "minecraft:inventory_changed"
+		},
+		"has_hookshot": {
+			"conditions": {
+				"items": [
+					{
+						"items": "hookshot:hookshot"
+					}
+				]
+			},
+			"trigger": "minecraft:inventory_changed"
+		},
+		"has_boomerang": {
+			"conditions": {
+				"items": [
+					{
+						"items": "hookshot:boomerang"
+					}
+				]
+			},
+			"trigger": "minecraft:inventory_changed"
+		},
+		"has_slingshot": {
+			"conditions": {
+				"items": [
+					{
+						"items": "hookshot:slingshot"
+					}
+				]
+			},
+			"trigger": "minecraft:inventory_changed"
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_book",
+			"has_hookshot",
+			"has_boomerang",
+			"has_slingshot"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"hookshot:guide_book"
+		]
+	}
+}
