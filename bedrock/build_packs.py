@@ -30,7 +30,7 @@ BP = f"{OUT}/Heros Toolkit BP"
 RP = f"{OUT}/Heros Toolkit RP"
 RUPEES = f"{OUT}/Heros Toolkit Rupees"
 
-VERSION = [1, 0, 0]
+VERSION = [1, 0, 1]  # bump on every build sent out for testing, or Minecraft may keep the old copy
 MIN_ENGINE = [1, 26, 60]
 # Keep these the same in every release, or worlds lose the packs.
 BP_UUID, BP_DATA_UUID, BP_SCRIPT_UUID = "e42fb6d8-217d-473e-9f75-094415b14d64", "41472e1a-d307-4afc-9a21-0e7bb7dfd5f6", "cfd78497-24de-49a3-8096-03810a89d83b"
