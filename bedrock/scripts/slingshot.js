@@ -170,7 +170,7 @@ function tickSeed(s) {
 }
 
 function onHitEntity(s, target) {
-  hitFor(s.owner, target, s.damage, EntityDamageCause.projectile, s.looting);
+  hitFor(s.owner, target, s.damage, EntityDamageCause.projectile, s.looting, s.entity);
   if (s.knockback > 0) shove(target, 0.5 * s.knockback, s.vel);
   sound(s.entity.dimension, "random.bowhit", s.pos, 0.6, 1.8);
   if (s.piercesLeft > 0) {

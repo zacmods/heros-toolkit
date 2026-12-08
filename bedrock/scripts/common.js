@@ -197,7 +197,19 @@ export function handOf(player) {
  * player's selected slot for the hit and the slot is put back right after (vanilla reads Looting off the killer's
  * held item when a mob dies; Java does the same swap).
  */
-export function hitFor(player, target, amount, cause, looting) {
+/**
+ * The ways to ask the game for this hit, best first; the first one it accepts is used. Projectile damage
+ * has to name the projectile: asked for as { cause: projectile } with only the player, it did nothing in game.
+ */
+function damageForms(player, cause, projectile) {
+  const forms = [];
+  if (projectile?.isValid) forms.push({ damagingEntity: player, damagingProjectile: projectile });
+  if (cause && cause !== EntityDamageCause.projectile) forms.push({ cause, damagingEntity: player });
+  forms.push({ cause: EntityDamageCause.entityAttack, damagingEntity: player });
+  return forms;
+}
+
+export function hitFor(player, target, amount, cause, looting, projectile) {
   const inv = player.getComponent("minecraft:inventory")?.container;
   const slot = player.selectedSlotIndex;
   let held;
@@ -215,8 +227,13 @@ export function hitFor(player, target, amount, cause, looting) {
     } catch {}
   }
   try {
-    target.applyDamage(amount, { cause: cause ?? EntityDamageCause.entityAttack, damagingEntity: player });
-  } catch {
+    for (const form of damageForms(player, cause, projectile)) {
+      let done = false;
+      try {
+        done = target.applyDamage(amount, form);
+      } catch {}
+      if (done) break;
+    }
   } finally {
     if (swapped) inv.setItem(slot, held);
   }
