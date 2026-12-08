@@ -1,4 +1,4 @@
-# Hero's Toolkit (Fabric, Minecraft 26.3)
+# Hero's Toolkit (Fabric, Minecraft 26.4)
 
 Adventure gear for Minecraft: a hookshot, a boomerang, a slingshot, eight new enchantments, and rupees.
 
@@ -148,7 +148,7 @@ The project includes a GitHub Actions workflow that compiles the mod for you.
 3. Open the repo's **Actions** tab. A **build** run starts automatically on every upload
    (or click **build → Run workflow**). It takes about 3–5 minutes.
 4. When it shows a green check, open the run and download **heros-toolkit-jar** from the
-   *Artifacts* section. Inside the zip, `heros-toolkit-1.0.0+26.3.jar` is the mod. (Ignore the `-sources.jar`.)
+   *Artifacts* section. Inside the zip, `heros-toolkit-1.0.0+26.4.jar` is the mod. (Ignore the `-sources.jar`.)
 
 If the run fails (red X), open it, click the failed **build** step, copy the error lines, and send
 them back to me to fix.
@@ -158,7 +158,7 @@ Install a Java 25 JDK, then in this folder run `./gradlew build` (macOS/Linux) o
 (Windows). The jar appears in `build/libs/`. `./gradlew runClient` launches a test game with the mod.
 
 ## Playing it
-Install **Fabric Loader** (0.20.1+) for Minecraft **26.3**, then put the hookshot jar and
+Install **Fabric Loader** (0.20.1+) for Minecraft **26.4**, then put the hookshot jar and
 **Fabric API** in your `mods` folder. Works in the Modrinth App, Prism, or the vanilla launcher.
 It must be installed on both the server and the clients for multiplayer.
 
@@ -166,7 +166,7 @@ It must be installed on both the server and the clients for multiplayer.
 1. Sign in at modrinth.com → **Create a project** → type **Mod**.
 2. Upload `src/main/resources/assets/heros_toolkit/icon.png` as the icon. Write a description (the
    "How it plays" section above works), and add some screenshots of it in action.
-3. **Versions → Create version**: upload the jar, set **Loader: Fabric**, **Game version: 26.3**,
+3. **Versions → Create version**: upload the jar, set **Loader: Fabric**, **Game version: 26.4**,
    and add **Fabric API** as a **required** dependency.
 4. Pick a license (this project ships with MIT; change `LICENSE` if you prefer another), then submit for review.
 
