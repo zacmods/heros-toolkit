@@ -11,14 +11,15 @@ import net.minecraft.world.item.ItemStack;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 
 public class HookshotClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		EntityRendererRegistry.register(HookshotMod.HOOK_ENTITY, HookshotRenderer::new);
-		EntityRendererRegistry.register(HookshotMod.BOOMERANG_ENTITY, BoomerangRenderer::new);
-		EntityRendererRegistry.register(HookshotMod.SEED_ENTITY, SeedRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, HookshotMod.HOOK_ENTITY, HookshotRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, HookshotMod.BOOMERANG_ENTITY, BoomerangRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, HookshotMod.SEED_ENTITY, SeedRenderer::new);
 
 		// Short "how to use it" lines under each item's name. The text lives in lang/en_us.json.
 		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> addHowToUse(stack, lines));
