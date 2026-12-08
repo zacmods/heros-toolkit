@@ -486,8 +486,11 @@ await test("slingshot: a full pull fires a seed for 1.5 hearts, using one seed a
   assert.equal(seeds().length, 1, "exactly one shot");
   assert.equal(zac.inventory.getItem(5).amount, 9);
   assert.equal(zac.held().damage, 1);
+  const seed = seeds()[0];
   mock.step(20);
   assert.equal(zombie.hurt[0]?.amount, 3);
+  assert.equal(zombie.hurt[0].damagingProjectile, seed, "hit by the seed (projectile damage names the projectile)");
+  assert.equal(zombie.hurt[0].damagingEntity, zac, "fired by Zac");
   assert.equal(seeds().length, 0);
 });
 

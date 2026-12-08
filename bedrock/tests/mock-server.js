@@ -146,6 +146,8 @@ export class Entity {
   teleport(l) { this.location = { ...l }; }
   remove() { this.isValid = false; }
   applyDamage(amount, opts) {
+    // As seen in game: projectile damage without the projectile itself does nothing.
+    if (opts?.cause === "projectile" && !opts.damagingProjectile) return false;
     this.hurt.push({ amount, ...opts, held: opts?.damagingEntity?.inventory?.getItem(opts.damagingEntity.selectedSlotIndex)?.typeId });
     if (this.health !== undefined) {
       this.health -= amount;
