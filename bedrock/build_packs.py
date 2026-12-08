@@ -101,6 +101,10 @@ tool("hookshot", "hookshot", 1200, "pickaxe", 14)
 tool("hookshot_travel", "hookshot_travel", 1200, "pickaxe", 14, hidden=True)
 tool("boomerang", "boomerang", 300, "sword", 15)
 tool("slingshot", "slingshot", 384, "crossbow", 1, {
+    # Holding use draws it like a bow, and letting go fires (the script). use_modifiers alone doesn't make an item
+    # usable; Bedrock only starts a held use for food or a shooter, so it's a "food" that can always be "eaten",
+    # gives nothing, and would take an hour to finish.
+    "minecraft:food": {"nutrition": 0, "saturation_modifier": 0, "can_always_eat": True},
     "minecraft:use_modifiers": {"use_duration": 3600, "movement_modifier": 0.35},
     "minecraft:use_animation": "bow",
 })
@@ -163,7 +167,8 @@ def flying(identifier, width, height, extra=None, properties=None, persistent=Fa
     if persistent:
         components["minecraft:persistent"] = {}
     components.update(extra or {})
-    description = {"identifier": f"{NS}:{identifier}", "is_spawnable": False, "is_summonable": False}
+    # Summonable, because the script's spawnEntity is a summon: without it the hook, boomerang and seeds never appear.
+    description = {"identifier": f"{NS}:{identifier}", "is_spawnable": False, "is_summonable": True}
     if properties:
         description["properties"] = properties
     w(f"{BP}/entities/{identifier}.json", {"format_version": FORMAT, "minecraft:entity": {"description": description, "components": components}})

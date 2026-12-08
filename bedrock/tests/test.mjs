@@ -128,6 +128,7 @@ await test("the packs build: every item has its icon and name, every book is a r
   for (const b of E.BOOKS) assert.ok(items.includes(`${b.typeId.split(":")[1]}.json`));
   const sling = json(join(BP, "items/slingshot.json"))["minecraft:item"].components;
   assert.equal(sling["minecraft:use_animation"], "bow");
+  assert.ok(sling["minecraft:food"]?.can_always_eat, "something that makes it usable (use_modifiers alone doesn't)");
   assert.equal(sling["minecraft:enchantable"].slot, "crossbow");
 });
 
@@ -145,6 +146,7 @@ await test("the flying entities: models, textures, animations and the properties
     const used = JSON.stringify(anim).match(/q\.property\('([^']+)'\)/g) ?? [];
     for (const u of used) assert.ok(server.description.properties[u.slice(12, -2)]?.client_sync, `${name}: ${u}`);
     assert.ok(server.components["minecraft:type_family"].family.includes("heros_toolkit_flying"));
+    assert.equal(server.description.is_summonable, true, `${name}: the script spawns it, which needs it summonable`);
   }
   const boomerang = json(join(BP, "entities/boomerang.json"))["minecraft:entity"].components;
   assert.equal(boomerang["minecraft:inventory"].inventory_size, 1);
