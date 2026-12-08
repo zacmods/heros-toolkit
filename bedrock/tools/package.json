@@ -1,0 +1,1 @@
+{"type": "module", "private": true, "description": "Regenerates scripts/tables.js: npm install minecraft-data, then node gen_tables.mjs <bedrock-samples dir>", "dependencies": {"minecraft-data": "*"}}

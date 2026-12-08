@@ -1,5 +1,6 @@
 # Builds the mod on every push (or manually from the Actions tab).
-# The finished jar is attached to the run as the "heros-toolkit-jar" artifact.
+# The finished jar is attached to the run as the "heros-toolkit-jar" artifact,
+# and the Bedrock add-on as "heros-toolkit-mcaddon".
 
 name: build
 on: [pull_request, push, workflow_dispatch]
@@ -42,3 +43,18 @@ jobs:
         with:
           name: heros-toolkit-jar
           path: build/libs/
+      - name: setup python (bedrock add-on)
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: install pillow
+        run: pip install pillow
+      - name: test bedrock add-on
+        run: node bedrock/tests/test.mjs
+      - name: build bedrock add-on
+        run: python3 bedrock/build_packs.py . build/bedrock
+      - name: upload the bedrock add-on
+        uses: actions/upload-artifact@v7
+        with:
+          name: heros-toolkit-mcaddon
+          path: build/bedrock/Heros-Toolkit.mcaddon

@@ -183,6 +183,29 @@ Blocks that should never be grabbable live in the block tag
 
 Textures are 16×16 PNGs in `src/main/resources/assets/heros_toolkit/textures/item/`. Replace them freely.
 
+## Bedrock Edition
+
+The `bedrock/` folder makes the Bedrock add-on, `Heros-Toolkit.mcaddon`. It needs Bedrock 26.60 or newer and no experiments. GitHub tests and builds it on every push: download **heros-toolkit-mcaddon** from the run's *Artifacts*. To build it yourself, run `python3 bedrock/build_packs.py . build/bedrock` (needs Pillow). The store page text is in `bedrock/CURSEFORGE.md`.
+
+The add-on has three packs:
+- the behavior pack;
+- its resource pack;
+- **Hero's Toolkit: Rupees**, a separate resource pack so it can be switched off, as in Java.
+
+On Bedrock the mod's own enchantments are sold as enchanted books by librarians (crouch and use one) and put on with an anvil. Trust per librarian unlocks levels II and III, and Ricochet is rare.
+
+| Path | What it is |
+|---|---|
+| `bedrock/scripts/hookshot.js`, `boomerang.js`, `slingshot.js` | The three tools, ported from the Java entities and items tick for tick |
+| `bedrock/scripts/common.js` | The Java tuning numbers, vector maths, mob sizes, damage and durability helpers |
+| `bedrock/scripts/enchants.js`, `anvil.js`, `shop.js` | The mod's enchantments (stored on the item, shown as lore), the anvil menu, the librarian shop |
+| `bedrock/scripts/guide.js` | The guide book, as menu pages |
+| `bedrock/scripts/tables.js` | Generated block-hardness and mob-size data (`bedrock/tools/gen_tables.mjs`), for the grab and pull rules |
+| `bedrock/build_packs.py` | Builds the packs: item art, recipes and names from `src/main/resources`, flying models drawn from the item textures |
+| `bedrock/tests/` | 38 checks against the Java numbers and a mock of the game (set `BEDROCK_SAMPLES` to a bedrock-samples checkout for one more: sound names) |
+
+If you change a number in the Java code, change it in `bedrock/scripts/common.js` too.
+
 ## Project layout
 ```
 src/main/java/com/hookshot/
