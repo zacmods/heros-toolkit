@@ -16,7 +16,7 @@ import shutil
 import sys
 import zipfile
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 JAVA = os.path.abspath(sys.argv[1])
 OUT = sys.argv[2]
@@ -30,7 +30,7 @@ BP = f"{OUT}/Heros Toolkit BP"
 RP = f"{OUT}/Heros Toolkit RP"
 RUPEES = f"{OUT}/Heros Toolkit Rupees"
 
-VERSION = [1, 0, 1]  # bump on every build sent out for testing, or Minecraft may keep the old copy
+VERSION = [1, 0, 2]  # bump on every build sent out for testing, or Minecraft may keep the old copy
 MIN_ENGINE = [1, 26, 60]
 # Keep these the same in every release, or worlds lose the packs.
 BP_UUID, BP_DATA_UUID, BP_SCRIPT_UUID = "e42fb6d8-217d-473e-9f75-094415b14d64", "41472e1a-d307-4afc-9a21-0e7bb7dfd5f6", "cfd78497-24de-49a3-8096-03810a89d83b"
@@ -204,8 +204,14 @@ w(f"{BP}/manifest.json", {
 # ================================================================== resource pack: item textures
 os.makedirs(f"{RP}/textures/items", exist_ok=True)
 textures = {}
+# The Java models turn the hookshot and boomerang round in the hand (their "display" settings). Bedrock holds every
+# tool like a sword, so with the Java art they came out mirrored; they get mirrored art here instead.
+MIRRORED = {"hookshot", "hookshot_travel", "boomerang"}
 for name in ("hookshot", "hookshot_travel", "boomerang", "slingshot"):
-    shutil.copy(f"{ITEM_TEX}/{name}.png", f"{RP}/textures/items/{NS}_{name}.png")
+    if name in MIRRORED:
+        ImageOps.mirror(Image.open(f"{ITEM_TEX}/{name}.png").convert("RGBA")).save(f"{RP}/textures/items/{NS}_{name}.png")
+    else:
+        shutil.copy(f"{ITEM_TEX}/{name}.png", f"{RP}/textures/items/{NS}_{name}.png")
     textures[f"{NS}_{name}"] = {"textures": f"textures/items/{NS}_{name}"}
 textures[f"{NS}_book"] = {"textures": "textures/items/book_enchanted"}  # the vanilla enchanted book
 textures[f"{NS}_guide"] = {"textures": "textures/items/book_written"}
