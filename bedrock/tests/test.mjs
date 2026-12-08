@@ -126,6 +126,8 @@ await test("the packs build: every item has its icon and name, every book is a r
     assert.ok(name.startsWith("Enchanted Book") || lang.includes(`${name}=`), f);
   }
   for (const b of E.BOOKS) assert.ok(items.includes(`${b.typeId.split(":")[1]}.json`));
+  const png = (p) => readFileSync(p).toString("base64");
+  assert.notEqual(png(join(RP, "textures/items/heros_toolkit_hookshot.png")), png(join(repo, "src/main/resources/assets/heros_toolkit/textures/item/hookshot.png")), "hookshot art mirrored for Bedrock's hold");
   const sling = json(join(BP, "items/slingshot.json"))["minecraft:item"].components;
   assert.equal(sling["minecraft:use_animation"], "bow");
   assert.ok(sling["minecraft:food"]?.can_always_eat, "something that makes it usable (use_modifiers alone doesn't)");
