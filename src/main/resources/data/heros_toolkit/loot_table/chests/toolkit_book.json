@@ -1,0 +1,23 @@
+{
+	"type": "minecraft:chest",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:book",
+					"modifier": {
+						"type": "minecraft:enchant_randomly",
+						"options": "#heros_toolkit:chest_loot"
+					},
+					"weight": 1
+				},
+				{
+					"type": "minecraft:empty",
+					"weight": 3
+				}
+			]
+		}
+	]
+}
