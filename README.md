@@ -1,6 +1,6 @@
 # Hero's Toolkit (Fabric, Minecraft 26.4)
 
-Adventure gear for Minecraft: a hookshot, a boomerang, a slingshot, eight new enchantments, and rupees.
+Adventure gear for Minecraft: a hookshot, a boomerang, a slingshot, nine new enchantments, and rupees.
 
 A Zelda-style hookshot for Minecraft. Fire a chain, and depending on the mode it either
 **drags things to you** or **zips you to wherever it bites**.
@@ -91,19 +91,27 @@ The slingshot also takes the crossbow's vanilla enchantments, which work on it l
 
 | Enchantment | Item | Levels | Effect | Where to get it |
 |---|---|---|---|---|
-| Reach | Hookshot | I–III | +6 blocks of range per level (up to 42) | Enchanting table |
-| Quick Draw | Hookshot | I–III | Hook flies, reels and pulls you 25% faster per level | Enchanting table |
-| Strong Grip | Hookshot | I–II | I: grabs stone & ores and drags iron-golem-sized mobs. II: iron-block-tier blocks and ravager-sized mobs | Enchanting table |
+| Reach | Hookshot | I–III | +6 blocks of range per level (up to 42) | Enchanting table, chest books |
+| Quick Draw | Hookshot | I–III | Hook flies, reels and pulls you 25% faster per level | Enchanting table, chest books |
+| Strong Grip | Hookshot | I–II | I: grabs stone & ores and drags iron-golem-sized mobs. II: iron-block-tier blocks and ravager-sized mobs | Enchanting table, chest books |
 | Silk Touch / Fortune (vanilla) | Hookshot | I / I–III | Work on grabbed blocks just like on a pickaxe; Silk Touch also lets glass and ice be grabbed | Enchanting table, books |
-| Long Throw | Boomerang | I–III | +6 blocks of distance and 15% more speed per level | Enchanting table |
+| Long Throw | Boomerang | I–III | +6 blocks of distance and 15% more speed per level | Enchanting table, chest books |
 | Sharpness (vanilla) | Boomerang | I–V | Same damage bonus as on a sword, for throws and melee | Enchanting table |
 | Fire Aspect (vanilla) | Boomerang | I–II | Sets mobs on fire (4 s per level, kills drop cooked food), leaves a flame trail, lights candles and campfires | Enchanting table |
 | Knockback (vanilla) | Boomerang, Slingshot | I–II | Throws and seeds shove mobs along their path | Enchanting table |
 | Looting (vanilla) | Boomerang, Slingshot | I–III | More mob drops from kills by throws and seeds | Enchanting table |
-| Stunning | Boomerang | I–III | Mobs it hits are frozen in place: 2.5 s, 3.5 s, 4.5 s | Enchanting table |
-| Snap | Slingshot | I–III | +1 damage (half a heart) per level | Enchanting table |
-| Sowing | Slingshot | I–II | Plants a 3×3 (I) or 5×5 (II) patch of farmland, using one more seed from your inventory per extra crop | Enchanting table |
+| Stunning | Boomerang | I–III | Mobs it hits are frozen in place: 2.5 s, 3.5 s, 4.5 s | Enchanting table, chest books |
+| Snap | Slingshot | I–III | +1 damage (half a heart) per level | Enchanting table, chest books |
+| Sowing | Slingshot | I–II | Plants a 3×3 (I) or 5×5 (II) patch of farmland, using one more seed from your inventory per extra crop | Enchanting table, chest books |
 | Ricochet | Boomerang | I–III | After a hit, bounces to 1–3 more nearby monsters it can see before coming home | Treasure: loot chests and librarians |
+| Pegasus | Boots | I–III | Sprint 15% faster per level (on foot only, not while swimming, flying or riding) | Enchanting table, chest books |
+
+**Chest books:** dungeon, mineshaft, desert pyramid, jungle temple, stronghold (library, corridor and crossing),
+woodland mansion, ancient city, pillager outpost, big underwater ruin and igloo chests each get a 25% chance of an
+extra enchanted book carrying one of the Hero's Toolkit table enchantments (Ricochet stays a rare treasure). The odds are in
+`data/heros_toolkit/loot_table/chests/toolkit_book.json` and the enchantment list is the tag
+`data/heros_toolkit/tags/enchantment/chest_loot.json`. These enchantments can also show up in vanilla's own chest books
+and librarian trades, like any other table enchantment.
 
 Enchantment definitions are data files in `data/heros_toolkit/enchantment/`, so rarity, costs and max levels
 can be tweaked there (or by a data pack) without touching the code.
@@ -129,12 +137,12 @@ English languages (US, UK, Canada, Australia, New Zealand).
 - **Recipe book:** each recipe unlocks in the green recipe book when you pick up a key ingredient
   (hookshot: netherite scrap or a tripwire hook; boomerang: gold nuggets; slingshot: string or leather).
 - **Tooltips:** hovering over an item shows its controls, and the hookshot shows its current mode.
-- **Guide book:** craft a **book + tripwire hook** (shapeless) to get *Hero's Toolkit Guide*, a 12-page written
+- **Guide book:** craft a **book + tripwire hook** (shapeless) to get *Hero's Toolkit Guide*, a 13-page written
   book covering every item, recipe, enchantment and the rupees. Its unlock triggers when you have a book
   or any of the three tools.
 
 All of this text lives in `src/main/resources/assets/heros_toolkit/lang/en_us.json`: the tooltip lines start with
-`tooltip.heros_toolkit.` and the book pages are `book.heros_toolkit.guide.1.title`/`.body` through `12`. Edit the text
+`tooltip.heros_toolkit.` and the book pages are `book.heros_toolkit.guide.1.title`/`.body` through `13`. Edit the text
 there; `\n` starts a new line. A book page holds about 14 lines of ~19 characters.
 
 ## Getting the .jar (no tools to install)
@@ -148,7 +156,7 @@ The project includes a GitHub Actions workflow that compiles the mod for you.
 3. Open the repo's **Actions** tab. A **build** run starts automatically on every upload
    (or click **build → Run workflow**). It takes about 3–5 minutes.
 4. When it shows a green check, open the run and download **heros-toolkit-jar** from the
-   *Artifacts* section. Inside the zip, `heros-toolkit-1.0.0+26.4.jar` is the mod. (Ignore the `-sources.jar`.)
+   *Artifacts* section. Inside the zip, `heros-toolkit-1.1.0+26.4.jar` is the mod. (Ignore the `-sources.jar`.)
 
 If the run fails (red X), open it, click the failed **build** step, copy the error lines, and send
 them back to me to fix.
@@ -159,23 +167,18 @@ Install a Java 25 JDK, then in this folder run `./gradlew build` (macOS/Linux) o
 
 ## Playing it
 Install **Fabric Loader** (0.20.1+) for Minecraft **26.4**, then put the hookshot jar and
-**Fabric API** in your `mods` folder. Works in the Modrinth App, Prism, or the vanilla launcher.
+**Fabric API** in your `mods` folder. Works in the CurseForge app, Prism, or the vanilla launcher.
 It must be installed on both the server and the clients for multiplayer.
 
-## Publishing on Modrinth
-1. Sign in at modrinth.com → **Create a project** → type **Mod**.
-2. Upload `src/main/resources/assets/heros_toolkit/icon.png` as the icon. Write a description (the
-   "How it plays" section above works), and add some screenshots of it in action.
-3. **Versions → Create version**: upload the jar, set **Loader: Fabric**, **Game version: 26.4**,
-   and add **Fabric API** as a **required** dependency.
-4. Pick a license (this project ships with MIT; change `LICENSE` if you prefer another), then submit for review.
-
-Before publishing, put your name in `"authors"` in `src/main/resources/fabric.mod.json`,
-and optionally add `"homepage"`/`"sources"` links under `"contact"`.
+## Publishing on CurseForge
+The mod is published at https://www.curseforge.com/minecraft/mc-mods/heros-toolkit as **ZacMods**.
+For each new version: **Files → Upload file**, choose the jar (not `-sources.jar`), Release type **Release**,
+Game version **26.4**, Loader **Fabric**, Java **25**, Environment **Client** and **Server**, and add
+[Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) as a **Required Dependency**.
 
 ## Tweaking it
 All the gameplay numbers are constants at the top of
-`src/main/java/com/hookshot/HookshotEntity.java`: range, speeds, max block hardness, damage,
+`src/main/java/com/zacmods/herostoolkit/HookshotEntity.java`: range, speeds, max block hardness, damage,
 max mob size. Change them and rebuild.
 
 Blocks that should never be grabbable live in the block tag
@@ -185,7 +188,7 @@ Textures are 16×16 PNGs in `src/main/resources/assets/heros_toolkit/textures/it
 
 ## Project layout
 ```
-src/main/java/com/hookshot/
+src/main/java/com/zacmods/herostoolkit/
   HookshotMod.java       registers the item, hook entity, mode component, creative tab entry
   HookshotItem.java      right-click / sneak-toggle behaviour
   HookshotEnchantments.java  names the mod's enchantments and reads their levels
@@ -194,7 +197,8 @@ src/main/java/com/hookshot/
   BoomerangEntity.java   the boomerang's flight, stun, grass cutting, loot pickup, catch
   SlingshotItem.java     draw-and-release, ammo, Spread/Snap
   SeedProjectile.java    the flying seed: damage, planting/Sowing, drop-back, buttons
-src/client/java/com/hookshot/client/
+  HerosLoot.java         adds the chance of a Hero's Toolkit enchanted book to structure chests
+src/client/java/com/zacmods/herostoolkit/client/
   HookshotClient.java    client setup
   HookshotRenderer.java  draws the hook head + chain back to your hand
   BoomerangRenderer.java draws the spinning boomerang
@@ -214,4 +218,4 @@ Each jar works with one Minecraft version (and that version's hotfixes, like 26.
 
 To build the 26.3 version, run the build on the `26.3` branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
 
-When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge/Modrinth.
+When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge.

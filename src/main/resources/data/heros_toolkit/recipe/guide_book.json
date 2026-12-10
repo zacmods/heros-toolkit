@@ -179,6 +179,20 @@
 								"translate": "book.heros_toolkit.guide.12.body"
 							}
 						]
+					},
+					{
+						"raw": [
+							"",
+							{
+								"translate": "book.heros_toolkit.guide.13.title",
+								"bold": true,
+								"color": "dark_blue"
+							},
+							"\n\n",
+							{
+								"translate": "book.heros_toolkit.guide.13.body"
+							}
+						]
 					}
 				]
 			}
