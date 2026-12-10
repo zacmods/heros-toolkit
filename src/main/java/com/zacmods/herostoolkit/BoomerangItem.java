@@ -1,4 +1,4 @@
-package com.hookshot;
+package com.zacmods.herostoolkit;
 
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;

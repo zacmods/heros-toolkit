@@ -1,4 +1,4 @@
-package com.hookshot;
+package com.zacmods.herostoolkit;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
