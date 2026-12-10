@@ -1,4 +1,4 @@
-package com.hookshot.client;
+package com.zacmods.herostoolkit.client;
 
 import org.jspecify.annotations.Nullable;
 

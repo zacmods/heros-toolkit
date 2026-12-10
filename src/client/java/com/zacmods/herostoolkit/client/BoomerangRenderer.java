@@ -1,7 +1,7 @@
-package com.hookshot.client;
+package com.zacmods.herostoolkit.client;
 
-import com.hookshot.BoomerangEntity;
-import com.hookshot.HookshotMod;
+import com.zacmods.herostoolkit.BoomerangEntity;
+import com.zacmods.herostoolkit.HookshotMod;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import org.jspecify.annotations.Nullable;
