@@ -30,6 +30,8 @@ public final class HookshotEnchantments {
 	// Slingshot
 	public static final ResourceKey<Enchantment> SOWING = key("sowing");
 	public static final ResourceKey<Enchantment> SNAP = key("snap");
+	// Boots. Pegasus is pure data (a sprint-only movement speed boost in pegasus.json); no code reads it.
+	public static final ResourceKey<Enchantment> PEGASUS = key("pegasus");
 
 	private HookshotEnchantments() {
 	}

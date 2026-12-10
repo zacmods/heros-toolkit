@@ -17,6 +17,7 @@
 	"entity.heros_toolkit.seed": "Seed",
 	"enchantment.heros_toolkit.sowing": "Sowing",
 	"enchantment.heros_toolkit.snap": "Snap",
+	"enchantment.heros_toolkit.pegasus": "Pegasus",
 	"tooltip.heros_toolkit.hookshot.fire": "Right-click: fire, or reel back in",
 	"tooltip.heros_toolkit.hookshot.switch": "Sneak + right-click: switch mode",
 	"tooltip.heros_toolkit.hookshot.mode": "Mode: %s",
@@ -27,7 +28,7 @@
 	"tooltip.heros_toolkit.slingshot.use": "Hold right-click to pull, release to fire",
 	"tooltip.heros_toolkit.slingshot.ammo": "Ammo: any seeds. Plants them on farmland",
 	"book.heros_toolkit.guide.1.title": "Hero's Toolkit",
-	"book.heros_toolkit.guide.1.body": "A field guide for adventurers.\n\n2  Hookshot\n5  Boomerang\n7  Slingshot\n9  Enchantments\n12 Rupees\n\nby ZacMods",
+	"book.heros_toolkit.guide.1.body": "A field guide for adventurers.\n\n2  Hookshot\n5  Boomerang\n7  Slingshot\n9  Enchantments\n12 Boots\n13 Rupees\n\nby ZacMods",
 	"book.heros_toolkit.guide.2.title": "The Hookshot",
 	"book.heros_toolkit.guide.2.body": "A chain launcher that grabs things, or pulls you to them.\n\nCraft it (rows):\n-  Scrap  Hook\nChain Diamond Scrap\nIron  Chain  -",
 	"book.heros_toolkit.guide.3.title": "Fetch Mode",
@@ -48,6 +49,8 @@
 	"book.heros_toolkit.guide.10.body": "Long Throw: farther\nSharpness: damage\nStunning: freezes mobs\nFire Aspect: burns mobs\nRicochet (rare): bounces to more monsters\nAlso: Knockback, Looting",
 	"book.heros_toolkit.guide.11.title": "Slingshot Magic",
 	"book.heros_toolkit.guide.11.body": "Snap: more damage\nSowing: plants a whole patch\nAlso: Multishot, Piercing, Quick Charge, Knockback, Looting\n\nAll three tools take Unbreaking and Mending.",
-	"book.heros_toolkit.guide.12.title": "Rupees",
-	"book.heros_toolkit.guide.12.body": "Emeralds are now rupees! Trade them as usual.\n\nDon't like it? Turn off \"Hero's Toolkit: Rupees\" in Options > Resource Packs.\n\nHyah!"
+	"book.heros_toolkit.guide.12.title": "Boots Magic",
+	"book.heros_toolkit.guide.12.body": "Pegasus: sprint faster, 15% more per level (up to III).\n\nToolkit books also turn up in dungeon, temple, mineshaft and stronghold chests.",
+	"book.heros_toolkit.guide.13.title": "Rupees",
+	"book.heros_toolkit.guide.13.body": "Emeralds are now rupees! Trade them as usual.\n\nDon't like it? Turn off \"Hero's Toolkit: Rupees\" in Options > Resource Packs.\n\nHyah!"
 }

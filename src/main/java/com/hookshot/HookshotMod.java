@@ -100,6 +100,9 @@ public class HookshotMod implements ModInitializer {
 			output.accept(SLINGSHOT);
 		});
 
+		// A chance of a Hero's Toolkit enchanted book in dungeon, temple, stronghold and other structure chests.
+		HerosLoot.register();
+
 		// Built-in resource pack that turns emeralds into rupees (texture + name).
 		// On by default; players can switch it off under Options > Resource Packs.
 		FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(container ->

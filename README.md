@@ -1,6 +1,6 @@
 # Hero's Toolkit (Fabric, Minecraft 26.3)
 
-Adventure gear for Minecraft: a hookshot, a boomerang, a slingshot, eight new enchantments, and rupees.
+Adventure gear for Minecraft: a hookshot, a boomerang, a slingshot, nine new enchantments, and rupees.
 
 A Zelda-style hookshot for Minecraft. Fire a chain, and depending on the mode it either
 **drags things to you** or **zips you to wherever it bites**.
@@ -91,19 +91,27 @@ The slingshot also takes the crossbow's vanilla enchantments, which work on it l
 
 | Enchantment | Item | Levels | Effect | Where to get it |
 |---|---|---|---|---|
-| Reach | Hookshot | I–III | +6 blocks of range per level (up to 42) | Enchanting table |
-| Quick Draw | Hookshot | I–III | Hook flies, reels and pulls you 25% faster per level | Enchanting table |
-| Strong Grip | Hookshot | I–II | I: grabs stone & ores and drags iron-golem-sized mobs. II: iron-block-tier blocks and ravager-sized mobs | Enchanting table |
+| Reach | Hookshot | I–III | +6 blocks of range per level (up to 42) | Enchanting table, chest books |
+| Quick Draw | Hookshot | I–III | Hook flies, reels and pulls you 25% faster per level | Enchanting table, chest books |
+| Strong Grip | Hookshot | I–II | I: grabs stone & ores and drags iron-golem-sized mobs. II: iron-block-tier blocks and ravager-sized mobs | Enchanting table, chest books |
 | Silk Touch / Fortune (vanilla) | Hookshot | I / I–III | Work on grabbed blocks just like on a pickaxe; Silk Touch also lets glass and ice be grabbed | Enchanting table, books |
-| Long Throw | Boomerang | I–III | +6 blocks of distance and 15% more speed per level | Enchanting table |
+| Long Throw | Boomerang | I–III | +6 blocks of distance and 15% more speed per level | Enchanting table, chest books |
 | Sharpness (vanilla) | Boomerang | I–V | Same damage bonus as on a sword, for throws and melee | Enchanting table |
 | Fire Aspect (vanilla) | Boomerang | I–II | Sets mobs on fire (4 s per level, kills drop cooked food), leaves a flame trail, lights candles and campfires | Enchanting table |
 | Knockback (vanilla) | Boomerang, Slingshot | I–II | Throws and seeds shove mobs along their path | Enchanting table |
 | Looting (vanilla) | Boomerang, Slingshot | I–III | More mob drops from kills by throws and seeds | Enchanting table |
-| Stunning | Boomerang | I–III | Mobs it hits are frozen in place: 2.5 s, 3.5 s, 4.5 s | Enchanting table |
-| Snap | Slingshot | I–III | +1 damage (half a heart) per level | Enchanting table |
-| Sowing | Slingshot | I–II | Plants a 3×3 (I) or 5×5 (II) patch of farmland, using one more seed from your inventory per extra crop | Enchanting table |
+| Stunning | Boomerang | I–III | Mobs it hits are frozen in place: 2.5 s, 3.5 s, 4.5 s | Enchanting table, chest books |
+| Snap | Slingshot | I–III | +1 damage (half a heart) per level | Enchanting table, chest books |
+| Sowing | Slingshot | I–II | Plants a 3×3 (I) or 5×5 (II) patch of farmland, using one more seed from your inventory per extra crop | Enchanting table, chest books |
 | Ricochet | Boomerang | I–III | After a hit, bounces to 1–3 more nearby monsters it can see before coming home | Treasure: loot chests and librarians |
+| Pegasus | Boots | I–III | Sprint 15% faster per level (on foot only, not while swimming, flying or riding) | Enchanting table, chest books |
+
+**Chest books:** dungeon, mineshaft, desert pyramid, jungle temple, stronghold (library, corridor and crossing),
+woodland mansion, ancient city, pillager outpost, big underwater ruin and igloo chests each get a 25% chance of an
+extra enchanted book carrying one of the Hero's Toolkit table enchantments (Ricochet stays a rare treasure). The odds are in
+`data/heros_toolkit/loot_table/chests/toolkit_book.json` and the enchantment list is the tag
+`data/heros_toolkit/tags/enchantment/chest_loot.json`. These enchantments can also show up in vanilla's own chest books
+and librarian trades, like any other table enchantment.
 
 Enchantment definitions are data files in `data/heros_toolkit/enchantment/`, so rarity, costs and max levels
 can be tweaked there (or by a data pack) without touching the code.
@@ -129,12 +137,12 @@ English languages (US, UK, Canada, Australia, New Zealand).
 - **Recipe book:** each recipe unlocks in the green recipe book when you pick up a key ingredient
   (hookshot: netherite scrap or a tripwire hook; boomerang: gold nuggets; slingshot: string or leather).
 - **Tooltips:** hovering over an item shows its controls, and the hookshot shows its current mode.
-- **Guide book:** craft a **book + tripwire hook** (shapeless) to get *Hero's Toolkit Guide*, a 12-page written
+- **Guide book:** craft a **book + tripwire hook** (shapeless) to get *Hero's Toolkit Guide*, a 13-page written
   book covering every item, recipe, enchantment and the rupees. Its unlock triggers when you have a book
   or any of the three tools.
 
 All of this text lives in `src/main/resources/assets/heros_toolkit/lang/en_us.json`: the tooltip lines start with
-`tooltip.heros_toolkit.` and the book pages are `book.heros_toolkit.guide.1.title`/`.body` through `12`. Edit the text
+`tooltip.heros_toolkit.` and the book pages are `book.heros_toolkit.guide.1.title`/`.body` through `13`. Edit the text
 there; `\n` starts a new line. A book page holds about 14 lines of ~19 characters.
 
 ## Getting the .jar (no tools to install)
@@ -148,7 +156,7 @@ The project includes a GitHub Actions workflow that compiles the mod for you.
 3. Open the repo's **Actions** tab. A **build** run starts automatically on every upload
    (or click **build → Run workflow**). It takes about 3–5 minutes.
 4. When it shows a green check, open the run and download **heros-toolkit-jar** from the
-   *Artifacts* section. Inside the zip, `heros-toolkit-1.0.0+26.3.jar` is the mod. (Ignore the `-sources.jar`.)
+   *Artifacts* section. Inside the zip, `heros-toolkit-1.1.0+26.3.jar` is the mod. (Ignore the `-sources.jar`.)
 
 If the run fails (red X), open it, click the failed **build** step, copy the error lines, and send
 them back to me to fix.
@@ -194,6 +202,7 @@ src/main/java/com/hookshot/
   BoomerangEntity.java   the boomerang's flight, stun, grass cutting, loot pickup, catch
   SlingshotItem.java     draw-and-release, ammo, Spread/Snap
   SeedProjectile.java    the flying seed: damage, planting/Sowing, drop-back, buttons
+  HerosLoot.java         adds the chance of a Hero's Toolkit enchanted book to structure chests
 src/client/java/com/hookshot/client/
   HookshotClient.java    client setup
   HookshotRenderer.java  draws the hook head + chain back to your hand
