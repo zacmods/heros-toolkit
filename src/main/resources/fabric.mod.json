@@ -3,7 +3,7 @@
 	"id": "heros_toolkit",
 	"version": "${version}",
 	"name": "Hero's Toolkit",
-	"description": "Adventure gear for Minecraft: a hookshot that drags things to you (or zips you to wherever it bites), a boomerang that cuts grass and fetches loot, a seed-firing slingshot that plants crops from afar, eight new enchantments (and support for vanilla ones like Multishot), and emeralds restyled as rupees.",
+	"description": "Adventure gear for Minecraft: a hookshot that drags things to you (or zips you to wherever it bites), a boomerang that cuts grass and fetches loot, a seed-firing slingshot that plants crops from afar, nine new enchantments (and support for vanilla ones like Multishot), and emeralds restyled as rupees.",
 	"authors": [
 		"ZacMods"
 	],
