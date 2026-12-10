@@ -167,23 +167,18 @@ Install a Java 25 JDK, then in this folder run `./gradlew build` (macOS/Linux) o
 
 ## Playing it
 Install **Fabric Loader** (0.20.1+) for Minecraft **26.4**, then put the hookshot jar and
-**Fabric API** in your `mods` folder. Works in the Modrinth App, Prism, or the vanilla launcher.
+**Fabric API** in your `mods` folder. Works in the CurseForge app, Prism, or the vanilla launcher.
 It must be installed on both the server and the clients for multiplayer.
 
-## Publishing on Modrinth
-1. Sign in at modrinth.com → **Create a project** → type **Mod**.
-2. Upload `src/main/resources/assets/heros_toolkit/icon.png` as the icon. Write a description (the
-   "How it plays" section above works), and add some screenshots of it in action.
-3. **Versions → Create version**: upload the jar, set **Loader: Fabric**, **Game version: 26.4**,
-   and add **Fabric API** as a **required** dependency.
-4. Pick a license (this project ships with MIT; change `LICENSE` if you prefer another), then submit for review.
-
-Before publishing, put your name in `"authors"` in `src/main/resources/fabric.mod.json`,
-and optionally add `"homepage"`/`"sources"` links under `"contact"`.
+## Publishing on CurseForge
+The mod is published at https://www.curseforge.com/minecraft/mc-mods/heros-toolkit as **ZacMods**.
+For each new version: **Files → Upload file**, choose the jar (not `-sources.jar`), Release type **Release**,
+Game version **26.4**, Loader **Fabric**, Java **25**, Environment **Client** and **Server**, and add
+[Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) as a **Required Dependency**.
 
 ## Tweaking it
 All the gameplay numbers are constants at the top of
-`src/main/java/com/hookshot/HookshotEntity.java`: range, speeds, max block hardness, damage,
+`src/main/java/com/zacmods/herostoolkit/HookshotEntity.java`: range, speeds, max block hardness, damage,
 max mob size. Change them and rebuild.
 
 Blocks that should never be grabbable live in the block tag
@@ -193,7 +188,7 @@ Textures are 16×16 PNGs in `src/main/resources/assets/heros_toolkit/textures/it
 
 ## Project layout
 ```
-src/main/java/com/hookshot/
+src/main/java/com/zacmods/herostoolkit/
   HookshotMod.java       registers the item, hook entity, mode component, creative tab entry
   HookshotItem.java      right-click / sneak-toggle behaviour
   HookshotEnchantments.java  names the mod's enchantments and reads their levels
@@ -203,7 +198,7 @@ src/main/java/com/hookshot/
   SlingshotItem.java     draw-and-release, ammo, Spread/Snap
   SeedProjectile.java    the flying seed: damage, planting/Sowing, drop-back, buttons
   HerosLoot.java         adds the chance of a Hero's Toolkit enchanted book to structure chests
-src/client/java/com/hookshot/client/
+src/client/java/com/zacmods/herostoolkit/client/
   HookshotClient.java    client setup
   HookshotRenderer.java  draws the hook head + chain back to your hand
   BoomerangRenderer.java draws the spinning boomerang
@@ -223,4 +218,4 @@ Each jar works with one Minecraft version (and that version's hotfixes, like 26.
 
 To build the 26.3 version, run the build on the `26.3` branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
 
-When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge/Modrinth.
+When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge.

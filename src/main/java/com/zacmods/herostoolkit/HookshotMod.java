@@ -1,4 +1,4 @@
-package com.hookshot;
+package com.zacmods.herostoolkit;
 
 import com.mojang.serialization.Codec;
 
