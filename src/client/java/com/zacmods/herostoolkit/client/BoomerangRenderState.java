@@ -1,4 +1,4 @@
-package com.hookshot.client;
+package com.zacmods.herostoolkit.client;
 
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.item.ItemStackRenderState;

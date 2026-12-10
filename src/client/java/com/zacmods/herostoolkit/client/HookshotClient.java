@@ -1,9 +1,9 @@
-package com.hookshot.client;
+package com.zacmods.herostoolkit.client;
 
 import java.util.List;
 
-import com.hookshot.HookshotItem;
-import com.hookshot.HookshotMod;
+import com.zacmods.herostoolkit.HookshotItem;
+import com.zacmods.herostoolkit.HookshotMod;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;

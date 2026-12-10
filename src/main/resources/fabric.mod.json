@@ -13,10 +13,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.hookshot.HookshotMod"
+			"com.zacmods.herostoolkit.HookshotMod"
 		],
 		"client": [
-			"com.hookshot.client.HookshotClient"
+			"com.zacmods.herostoolkit.client.HookshotClient"
 		]
 	},
 	"depends": {
