@@ -1,4 +1,4 @@
-package com.hookshot;
+package com.zacmods.herostoolkit;
 
 import java.util.Set;
 
