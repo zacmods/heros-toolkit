@@ -1,4 +1,4 @@
-package com.hookshot;
+package com.zacmods.herostoolkit;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
