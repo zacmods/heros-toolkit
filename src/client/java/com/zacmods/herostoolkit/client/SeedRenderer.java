@@ -1,6 +1,6 @@
-package com.hookshot.client;
+package com.zacmods.herostoolkit.client;
 
-import com.hookshot.SeedProjectile;
+import com.zacmods.herostoolkit.SeedProjectile;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 

@@ -1,0 +1,64 @@
+{
+	"anvil_cost": 4,
+	"description": {
+		"translate": "enchantment.heros_toolkit.pegasus"
+	},
+	"effects": {
+		"minecraft:location_changed": [
+			{
+				"effect": {
+					"type": "minecraft:attribute",
+					"amount": {
+						"type": "minecraft:linear",
+						"base": 0.15,
+						"per_level_above_first": 0.15
+					},
+					"attribute": "minecraft:movement_speed",
+					"id": "heros_toolkit:enchantment.pegasus",
+					"operation": "add_multiplied_base"
+				},
+				"requirements": {
+					"type": "minecraft:all_of",
+					"terms": [
+						{
+							"type": "minecraft:inverted",
+							"term": {
+								"type": "minecraft:entity_properties",
+								"entity": "this",
+								"predicate": {
+									"minecraft:vehicle": {}
+								}
+							}
+						},
+						{
+							"type": "minecraft:entity_properties",
+							"entity": "this",
+							"predicate": {
+								"minecraft:flags": {
+									"is_sprinting": true,
+									"is_swimming": false,
+									"is_flying": false,
+									"is_fall_flying": false
+								}
+							}
+						}
+					]
+				}
+			}
+		]
+	},
+	"max_cost": {
+		"base": 25,
+		"per_level_above_first": 10
+	},
+	"max_level": 3,
+	"min_cost": {
+		"base": 10,
+		"per_level_above_first": 10
+	},
+	"slots": [
+		"feet"
+	],
+	"supported_items": "#minecraft:enchantable/foot_armor",
+	"weight": 2
+}
