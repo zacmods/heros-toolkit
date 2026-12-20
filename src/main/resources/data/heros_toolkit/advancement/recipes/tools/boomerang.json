@@ -3,7 +3,7 @@
 	"criteria": {
 		"has_the_recipe": {
 			"conditions": {
-				"recipes": "heros_toolkit:boomerang"
+				"recipe": "heros_toolkit:boomerang"
 			},
 			"trigger": "minecraft:recipe_unlocked"
 		},
