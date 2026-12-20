@@ -66,10 +66,6 @@ jobs:
           chmod +x gradlew
           ./gradlew classes --console=plain -q
           mkdir -p run
-          # NeoForge's early loading screen opens its own window first; on a virtual display that can leave the
-          # game unable to get an OpenGL window, so the test turns it off. (CI-only; doesn't affect the mod.)
-          mkdir -p run/config
-          printf "earlyWindowControl = false\n" > run/config/fml.toml
           printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:opengl\npauseOnLostFocus:false\ntutorialStep:none\n" > run/options.txt
           Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
           sleep 2
