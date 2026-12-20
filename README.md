@@ -1,4 +1,4 @@
-# Hero's Toolkit (Fabric, Minecraft 26.2)
+# Hero's Toolkit (NeoForge, Minecraft 26.2)
 
 Adventure gear for Minecraft: a hookshot, a boomerang, a slingshot, nine new enchantments, and rupees.
 
@@ -156,7 +156,7 @@ The project includes a GitHub Actions workflow that compiles the mod for you.
 3. Open the repo's **Actions** tab. A **build** run starts automatically on every upload
    (or click **build → Run workflow**). It takes about 3–5 minutes.
 4. When it shows a green check, open the run and download **heros-toolkit-jar** from the
-   *Artifacts* section. Inside the zip, `heros-toolkit-1.1.0+26.2.jar` is the mod. (Ignore the `-sources.jar`.)
+   *Artifacts* section. Inside the zip, `heros-toolkit-neoforge-1.1.0+26.2.jar` is the mod. (Ignore the `-sources.jar`.)
 
 If the run fails (red X), open it, click the failed **build** step, copy the error lines, and send
 them back to me to fix.
@@ -166,15 +166,18 @@ Install a Java 25 JDK, then in this folder run `./gradlew build` (macOS/Linux) o
 (Windows). The jar appears in `build/libs/`. `./gradlew runClient` launches a test game with the mod.
 
 ## Playing it
-Install **Fabric Loader** (0.20.1+) for Minecraft **26.2**, then put the hookshot jar and
-**Fabric API** in your `mods` folder. Works in the CurseForge app, Prism, or the vanilla launcher.
+Install **NeoForge** (26.2.0.95 or newer) for Minecraft **26.2**, then put the jar in your `mods` folder.
+No other mods are needed. Works in the CurseForge app, Prism, or the NeoForge installer.
 It must be installed on both the server and the clients for multiplayer.
+
+The Rupees pack is switched on the first time the mod runs. After that it remembers your choice: the file
+`config/heros_toolkit-rupees-enabled-once.txt` records that it has been switched on once (delete it to switch it on again).
 
 ## Publishing on CurseForge
 The mod is published at https://www.curseforge.com/minecraft/mc-mods/heros-toolkit as **ZacMods**.
 For each new version: **Files → Upload file**, choose the jar (not `-sources.jar`), Release type **Release**,
-Game version **26.2**, Loader **Fabric**, Java **25**, Environment **Client** and **Server**, and add
-[Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) as a **Required Dependency**.
+Game version **26.2**, Loader **NeoForge**, Java **25**, Environment **Client** and **Server**. It has no
+required dependencies.
 
 ## Tweaking it
 All the gameplay numbers are constants at the top of
@@ -189,7 +192,7 @@ Textures are 16×16 PNGs in `src/main/resources/assets/heros_toolkit/textures/it
 ## Project layout
 ```
 src/main/java/com/zacmods/herostoolkit/
-  HookshotMod.java       registers the item, hook entity, mode component, creative tab entry
+  HookshotMod.java       the @Mod entry point: registers the items, entities, mode component, creative tab entry
   HookshotItem.java      right-click / sneak-toggle behaviour
   HookshotEnchantments.java  names the mod's enchantments and reads their levels
   HookshotEntity.java    the flying hook: hit detection, fetching, block grabbing, zipping
@@ -199,10 +202,29 @@ src/main/java/com/zacmods/herostoolkit/
   SeedProjectile.java    the flying seed: damage, planting/Sowing, drop-back, buttons
   HerosLoot.java         adds the chance of a Hero's Toolkit enchanted book to structure chests
 src/client/java/com/zacmods/herostoolkit/client/
-  HookshotClient.java    client setup
+  HookshotClient.java    client setup: renderers, tooltips, the built-in Rupees pack
   HookshotRenderer.java  draws the hook head + chain back to your hand
   BoomerangRenderer.java draws the spinning boomerang
   SeedRenderer.java      draws flying seeds
-src/main/resources/      fabric.mod.json, textures, models, lang, recipe, block tag
+src/main/templates/META-INF/neoforge.mods.toml   the mod's NeoForge metadata (filled in from gradle.properties)
+src/main/resources/      textures, models, lang, recipe, block tag
 src/main/resources/resourcepacks/rupees/   the built-in Rupees pack
 ```
+
+## Minecraft versions and loaders
+
+Each jar works with one Minecraft version and one mod loader. The jar name says which: NeoForge jars start with
+`heros-toolkit-neoforge-`, and every jar ends in the Minecraft version it's for.
+
+| Minecraft | Fabric branch | NeoForge branch | NeoForge version built against |
+|---|---|---|---|
+| 26.4 | `main` | `neoforge-26.4` | 26.4.1.3-beta |
+| 26.3 | `26.3` | `neoforge-26.3` | 26.3.0.119 |
+| 26.2 | `26.2` | `neoforge-26.2` | 26.2.0.95 |
+| 26.1 | `26.1` | `neoforge-26.1` | 26.1.2.130 |
+
+To build one of them, run the build on its branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
+
+The gameplay code (`HookshotEntity`, `BoomerangEntity`, `SeedProjectile`, the item classes) and all the data files are the
+same on both loaders. Only `HookshotMod`, `HerosLoot`, `HookshotClient` and the build files differ, so a gameplay fix made on a
+Fabric branch can usually be cherry-picked onto the matching NeoForge branch.

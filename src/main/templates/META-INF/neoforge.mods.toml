@@ -1,0 +1,30 @@
+# NeoForge mod metadata. The ${...} values are filled in from gradle.properties at build time.
+modLoader="javafml"
+loaderVersion="[1,)"
+license="${mod_license}"
+issueTrackerURL="https://github.com/zacmods/heros-toolkit/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="ZacMods"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/heros-toolkit"
+logoFile="assets/heros_toolkit/icon.png"
+description='''
+Adventure gear for Minecraft: a hookshot that drags things to you (or zips you to wherever it bites), a boomerang that cuts grass and fetches loot, a seed-firing slingshot that plants crops from afar, nine new enchantments (and support for vanilla ones like Multishot), and emeralds restyled as rupees.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

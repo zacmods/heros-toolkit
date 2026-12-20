@@ -35,7 +35,7 @@ jobs:
             sleep 2
           done
           sleep 5
-          pkill -f 'devlaunchinjector|KnotServer|runServer' || true
+          pkill -f 'devlaunch|bootstraplauncher|runServer' || true
           sleep 3
           echo "---- errors and warnings ----"
           grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin' server.log | grep -vE 'Could not find a valid server icon|You are running in offline mode' | head -80 || true
@@ -78,7 +78,7 @@ jobs:
           # Give the title screen time to finish loading (or to crash).
           for i in $(seq 1 45); do grep -q 'BOOT-TEST EXIT' client.log && break; sleep 2; done
           ALIVE=1; grep -q 'BOOT-TEST EXIT' client.log && ALIVE=0
-          pkill -f 'devlaunchinjector|KnotClient|runClient' || true
+          pkill -f 'devlaunch|bootstraplauncher|runClient' || true
           sleep 3
           echo "---- errors and warnings ----"
           grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin' client.log | head -80 || true

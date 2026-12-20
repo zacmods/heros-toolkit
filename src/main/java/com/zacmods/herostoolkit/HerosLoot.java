@@ -9,15 +9,15 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
 
-import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.LootTableLoadEvent;
 
 /**
  * Adds a chance of a Hero's Toolkit enchanted book to vanilla structure chests.
  *
  * The book itself is data: data/heros_toolkit/loot_table/chests/toolkit_book.json (the odds: 1 book to 3 nothing,
  * so 25% per chest) picks a random enchantment from the tag data/heros_toolkit/tags/enchantment/chest_loot.json.
- * This class only adds one extra roll of that table to each chest listed below. Chests a data pack has
- * replaced are left alone.
+ * This class only adds one extra roll of that table to each chest listed below.
  */
 public final class HerosLoot {
 	private static final ResourceKey<LootTable> TOOLKIT_BOOK = ResourceKey.create(Registries.LOOT_TABLE,
@@ -37,6 +37,8 @@ public final class HerosLoot {
 			vanilla("chests/underwater_ruin_big"),
 			vanilla("chests/igloo_chest"));
 
+	private static final String MOD_POOL = HookshotMod.MOD_ID + ":toolkit_book";
+
 	private HerosLoot() {
 	}
 
@@ -45,11 +47,15 @@ public final class HerosLoot {
 	}
 
 	public static void register() {
-		LootTableEvents.MODIFY.register((key, tableBuilder, source, provider) -> {
-			if (source.isBuiltin() && CHESTS.contains(key)) {
-				tableBuilder.withPool(LootPool.lootPool()
-						.add(NestedLootTable.lootTableReference(TOOLKIT_BOOK)));
-			}
-		});
+		NeoForge.EVENT_BUS.addListener(HerosLoot::onLootTableLoad);
+	}
+
+	private static void onLootTableLoad(LootTableLoadEvent event) {
+		if (CHESTS.contains(event.getKey())) {
+			event.getTable().addPool(LootPool.lootPool()
+					.name(MOD_POOL)
+					.add(NestedLootTable.lootTableReference(TOOLKIT_BOOK))
+					.build());
+		}
 	}
 }
