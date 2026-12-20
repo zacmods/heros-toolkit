@@ -47,8 +47,8 @@ public class BoomerangRenderer extends EntityRenderer<BoomerangEntity, Boomerang
 	public void submit(BoomerangRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
 		poseStack.pushPose();
 		poseStack.translate(0.0F, 0.1F, 0.0F);
-		poseStack.rotate(Axis.YP, (float) Math.toRadians(state.ageInTicks * SPIN_DEGREES_PER_TICK));
-		poseStack.rotate(Axis.XP, (float) (Math.PI / 2.0)); // lay it flat
+		poseStack.mulPose(Axis.YP.rotation((float) Math.toRadians(state.ageInTicks * SPIN_DEGREES_PER_TICK)));
+		poseStack.mulPose(Axis.XP.rotation((float) (Math.PI / 2.0))); // lay it flat
 		poseStack.scale(SCALE, SCALE, SCALE);
 		state.item.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 		poseStack.popPose();

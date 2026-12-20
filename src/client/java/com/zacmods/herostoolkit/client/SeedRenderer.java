@@ -40,7 +40,7 @@ public class SeedRenderer extends EntityRenderer<SeedProjectile, SeedRenderer.St
 	@Override
 	public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
 		poseStack.pushPose();
-		poseStack.rotate(Axis.YP, (float) Math.toRadians(state.ageInTicks * TUMBLE_DEGREES_PER_TICK));
+		poseStack.mulPose(Axis.YP.rotation((float) Math.toRadians(state.ageInTicks * TUMBLE_DEGREES_PER_TICK)));
 		poseStack.scale(SCALE, SCALE, SCALE);
 		state.item.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 		poseStack.popPose();

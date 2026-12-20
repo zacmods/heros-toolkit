@@ -78,7 +78,7 @@ public class HookshotRenderer extends EntityRenderer<HookshotEntity, HookshotRen
 				// Hook head (two crossed sprites so it never vanishes edge-on).
 				for (int i = 0; i < 2; i++) {
 					poseStack.pushPose();
-					poseStack.rotate(new Quaternionf(outward).rotateY(i * QUARTER_TURN));
+					poseStack.mulPose(new Quaternionf(outward).rotateY(i * QUARTER_TURN));
 					poseStack.scale(HEAD_SCALE, HEAD_SCALE, HEAD_SCALE);
 					state.head.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 					poseStack.popPose();
@@ -90,7 +90,7 @@ public class HookshotRenderer extends EntityRenderer<HookshotEntity, HookshotRen
 					double t = i * LINK_SPACING;
 					poseStack.pushPose();
 					poseStack.translate(dir.x * t, dir.y * t, dir.z * t);
-					poseStack.rotate(new Quaternionf(outward).rotateY((i % 2) * QUARTER_TURN));
+					poseStack.mulPose(new Quaternionf(outward).rotateY((i % 2) * QUARTER_TURN));
 					poseStack.scale(LINK_SCALE, LINK_SCALE, LINK_SCALE);
 					state.link.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 					poseStack.popPose();
