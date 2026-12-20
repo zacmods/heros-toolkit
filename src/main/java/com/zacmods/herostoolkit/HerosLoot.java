@@ -48,7 +48,7 @@ public final class HerosLoot {
 		LootTableEvents.MODIFY.register((key, tableBuilder, source, provider) -> {
 			if (source.isBuiltin() && CHESTS.contains(key)) {
 				tableBuilder.withPool(LootPool.lootPool()
-						.add(NestedLootTable.lootTableReference(provider.getOrThrow(TOOLKIT_BOOK))));
+						.add(NestedLootTable.lootTableReference(TOOLKIT_BOOK)));
 			}
 		});
 	}
