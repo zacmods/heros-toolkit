@@ -105,7 +105,7 @@ public class HookshotEntity extends Projectile {
 	// ------------------------------------------------------------------------------------------
 
 	public static void launch(Level level, Player player, boolean travelMode, ItemStack hookshot) {
-		HookshotEntity hook = new HookshotEntity(HookshotMod.HOOK_ENTITY, level);
+		HookshotEntity hook = new HookshotEntity(HookshotMod.HOOK_ENTITY.get(), level);
 		hook.setOwner(player);
 		hook.travelMode = travelMode;
 
