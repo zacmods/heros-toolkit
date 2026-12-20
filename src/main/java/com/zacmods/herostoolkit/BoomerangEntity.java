@@ -100,7 +100,7 @@ public class BoomerangEntity extends Projectile {
 	 * @param source      the boomerang as held, used to read its enchantments
 	 */
 	public static void launch(Level level, Player player, InteractionHand hand, ItemStack thrownStack, ItemStack source) {
-		BoomerangEntity boomerang = new BoomerangEntity(HookshotMod.BOOMERANG_ENTITY, level);
+		BoomerangEntity boomerang = new BoomerangEntity(HookshotMod.BOOMERANG_ENTITY.get(), level);
 		boomerang.setOwner(player);
 		boomerang.stack = thrownStack;
 		boomerang.hand = hand;
