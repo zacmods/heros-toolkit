@@ -424,7 +424,7 @@ public class HookshotEntity extends Projectile {
 	private boolean tryGrabBlock(ServerLevel level, Player owner, BlockPos pos, Vec3 at) {
 		BlockState state = level.getBlockState(pos);
 		PushReaction push = state.getPistonPushReaction();
-		boolean pistonMovable = push == PushReaction.PUSH || push == PushReaction.POPPED;
+		boolean pistonMovable = push == PushReaction.NORMAL || push == PushReaction.DESTROY;
 		// Silk Touch can carry glass/ice whole, so it ignores the "ungrabbable" list (bedrock and spawners
 		// are still blocked by the hardness and block-entity checks).
 		if (state.isAir() || state.hasBlockEntity() || (!silkTouch && state.is(UNGRABBABLE)) || !pistonMovable) {
