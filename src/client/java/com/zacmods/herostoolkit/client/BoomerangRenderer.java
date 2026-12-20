@@ -37,7 +37,7 @@ public class BoomerangRenderer extends EntityRenderer<BoomerangEntity, Boomerang
 	public void extractRenderState(BoomerangEntity entity, BoomerangRenderState state, float partialTick) {
 		super.extractRenderState(entity, state, partialTick);
 		if (stack == null) {
-			stack = new ItemStack(HookshotMod.BOOMERANG);
+			stack = new ItemStack(HookshotMod.BOOMERANG.get());
 		}
 		ItemModelResolver itemModelResolver = Minecraft.getInstance().getItemModelResolver();
 		itemModelResolver.updateForTopItem(state.item, stack, ItemDisplayContext.FIXED, entity.level(), null, 0);
