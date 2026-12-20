@@ -1,4 +1,4 @@
-# NeoForge mod metadata. The ${...} values are filled in from gradle.properties at build time.
+# NeoForge mod metadata. The placeholders are filled in from gradle.properties at build time.
 modLoader="javafml"
 loaderVersion="[1,)"
 license="${mod_license}"
