@@ -57,8 +57,8 @@ public class HookshotRenderer extends EntityRenderer<HookshotEntity, HookshotRen
 		state.toHand = owner == null ? null : handPosition(owner, partialTick).subtract(hookPos);
 
 		if (headStack == null || linkStack == null) {
-			headStack = new ItemStack(HookshotMod.HOOK_HEAD);
-			linkStack = new ItemStack(HookshotMod.CHAIN_LINK);
+			headStack = new ItemStack(HookshotMod.HOOK_HEAD.get());
+			linkStack = new ItemStack(HookshotMod.CHAIN_LINK.get());
 		}
 		ItemModelResolver itemModelResolver = Minecraft.getInstance().getItemModelResolver();
 		itemModelResolver.updateForTopItem(state.head, headStack, ItemDisplayContext.GROUND, entity.level(), null, 0);
