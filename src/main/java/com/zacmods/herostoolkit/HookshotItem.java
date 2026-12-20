@@ -21,7 +21,7 @@ public class HookshotItem extends Item {
 	}
 
 	public static boolean isTravelMode(ItemStack stack) {
-		return Boolean.TRUE.equals(stack.get(HookshotMod.TRAVEL_MODE));
+		return Boolean.TRUE.equals(stack.get(HookshotMod.TRAVEL_MODE.get()));
 	}
 
 	public static boolean isHoldingHookshot(Player player) {
@@ -48,9 +48,9 @@ public class HookshotItem extends Item {
 			player.playSound(HookshotEntity.sound("block.chain.place"), 0.8F, nowTravel ? 1.3F : 0.9F);
 			if (!level.isClientSide()) {
 				if (nowTravel) {
-					stack.set(HookshotMod.TRAVEL_MODE, true);
+					stack.set(HookshotMod.TRAVEL_MODE.get(), true);
 				} else {
-					stack.remove(HookshotMod.TRAVEL_MODE);
+					stack.remove(HookshotMod.TRAVEL_MODE.get());
 				}
 				player.sendOverlayMessage(Component.translatable(nowTravel ? "message.heros_toolkit.mode.travel" : "message.heros_toolkit.mode.fetch"));
 			}

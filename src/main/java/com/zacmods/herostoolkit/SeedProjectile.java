@@ -65,7 +65,7 @@ public class SeedProjectile extends Projectile {
 
 	public static void shoot(Level level, Player shooter, Item seed, float damage, double speed, float yawOffset,
 			boolean canPlant, int sowingRadius, int piercing, int knockback, ItemStack weapon) {
-		SeedProjectile projectile = new SeedProjectile(HookshotMod.SEED_ENTITY, level);
+		SeedProjectile projectile = new SeedProjectile(HookshotMod.SEED_ENTITY.get(), level);
 		projectile.setOwner(shooter);
 		projectile.entityData.set(DATA_SEED, BuiltInRegistries.ITEM.getId(seed));
 		projectile.damage = damage;
