@@ -3,7 +3,7 @@
 	"criteria": {
 		"has_the_recipe": {
 			"conditions": {
-				"recipes": "heros_toolkit:hookshot"
+				"recipe": "heros_toolkit:hookshot"
 			},
 			"trigger": "minecraft:recipe_unlocked"
 		},

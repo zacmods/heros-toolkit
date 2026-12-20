@@ -3,7 +3,7 @@
 	"criteria": {
 		"has_the_recipe": {
 			"conditions": {
-				"recipes": "heros_toolkit:guide_book"
+				"recipe": "heros_toolkit:guide_book"
 			},
 			"trigger": "minecraft:recipe_unlocked"
 		},
