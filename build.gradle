@@ -1,67 +1,73 @@
 plugins {
-	id 'java-library'
+	id 'java'
 	id 'maven-publish'
-	id 'net.neoforged.moddev' version "${moddev_version}"
+	id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
 version = mod_version
 group = mod_group_id
 
 base {
-	// Named so the NeoForge jar can't be mixed up with the Fabric one: heros-toolkit-neoforge-<version>.jar
-	archivesName = 'heros-toolkit-neoforge'
+	// Named so the Forge jar can't be mixed up with the Fabric or NeoForge ones: heros-toolkit-forge-<version>.jar
+	archivesName = 'heros-toolkit-forge'
 }
 
-// The client-only code (renderers, tooltips, the Rupees pack) lives in its own folder, as on the Fabric branches.
-// NeoForge keeps it off dedicated servers through @Mod(dist = Dist.CLIENT) on HookshotClient.
+// The client-only code (renderers, tooltips, the Rupees pack) lives in its own folder, as on the other branches.
+// Forge keeps it off dedicated servers because HookshotMod only calls into it when running on a client.
 sourceSets.main.java.srcDir 'src/client/java'
 
+// Mojang ships Java 25 to players from 26.1 on, so the mod targets Java 25.
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
-neoForge {
-	version = project.neo_version
+java {
+	withSourcesJar()
+}
 
+minecraft {
 	runs {
-		client {
-			client()
-		}
-		server {
-			server()
-			programArgument '--nogui'
-		}
 		configureEach {
-			logLevel = org.slf4j.event.Level.INFO
+			workingDir = layout.projectDirectory.dir('run')
+			// Fails fast on event-bus mistakes while testing (Forge's MDK turns this on too).
+			systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
 		}
-	}
 
-	mods {
-		"${mod_id}" {
-			sourceSet(sourceSets.main)
+		register('client')
+
+		register('server') {
+			args '--nogui'
 		}
 	}
 }
 
-// Fills the ${...} values in src/main/templates/META-INF/neoforge.mods.toml from gradle.properties.
-var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	// To change the versions see the gradle.properties file
+	implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+	// Checks event listeners at compile time.
+	annotationProcessor "net.minecraftforge:eventbus-validator:${eventbus_version}"
+}
+
+// Fills the ${...} values in src/main/resources/META-INF/mods.toml from gradle.properties.
+processResources {
 	var replaceProperties = [
-			minecraft_version      : minecraft_version,
 			minecraft_version_range: minecraft_version_range,
-			neo_version            : neo_version,
+			forge_version          : forge_version,
+			forge_loader_range     : forge_loader_range,
 			mod_id                 : mod_id,
 			mod_name               : mod_name,
 			mod_license            : mod_license,
 			mod_version            : mod_version,
 	]
 	inputs.properties replaceProperties
-	expand replaceProperties
-	from "src/main/templates"
-	into "build/generated/sources/modMetadata"
-}
-sourceSets.main.resources.srcDir generateModMetadata
-neoForge.ideSyncTask generateModMetadata
-
-java {
-	withSourcesJar()
+	filesMatching('META-INF/mods.toml') {
+		expand replaceProperties
+	}
 }
 
 jar {
