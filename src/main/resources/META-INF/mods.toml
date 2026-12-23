@@ -1,4 +1,4 @@
-# Forge mod metadata. The ${...} placeholders are filled in from gradle.properties at build time.
+# Forge mod metadata. The placeholders below are filled in from gradle.properties at build time.
 modLoader="javafml"
 loaderVersion="${forge_loader_range}"
 license="${mod_license}"
