@@ -4,48 +4,57 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Optional;
 
+import com.zacmods.herostoolkit.BoomerangEntity;
+import com.zacmods.herostoolkit.HookshotEntity;
 import com.zacmods.herostoolkit.HookshotItem;
 import com.zacmods.herostoolkit.HookshotMod;
+import com.zacmods.herostoolkit.SeedProjectile;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.item.ItemStack;
 
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.event.AddPackFindersEvent;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.loading.FMLPaths;
+import net.minecraftforge.registries.DeferredRegister;
 
-@Mod(value = HookshotMod.MOD_ID, dist = Dist.CLIENT)
-public class HookshotClient {
-	/** Where the built-in Rupees pack lives inside the jar (src/main/resources/resourcepacks/rupees). */
-	private static final String RUPEES_PACK_PATH = "resourcepacks/rupees";
-	/** The id NeoForge gives a pack registered with AddPackFindersEvent#addPackFinders. */
-	private static final String RUPEES_PACK_ID = "mod/" + HookshotMod.MOD_ID + ":" + RUPEES_PACK_PATH;
+/** Client-only setup. Called from {@link HookshotMod}'s constructor, and only when running on a client. */
+public final class HookshotClient {
+	/** The id of the built-in Rupees pack, as it's saved in options.txt. */
+	private static final String RUPEES_PACK_ID = HookshotMod.MOD_ID + ":rupees";
 
-	private static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERERS =
-			DependentDeferredRegister.createEntityRenderers(HookshotMod.MOD_ID);
+	// From 26.4, entity renderers are a client registry keyed by the entity's id, so each entry is named after its entity.
+	private static final DeferredRegister<EntityRendererProvider<?>> ENTITY_RENDERERS =
+			DeferredRegister.create(ClientRegistries.ENTITY_RENDERER, HookshotMod.MOD_ID);
 
-	public HookshotClient(IEventBus modBus) {
-		ENTITY_RENDERERS.registerRenderer(HookshotMod.HOOK_ENTITY, HookshotRenderer::new);
-		ENTITY_RENDERERS.registerRenderer(HookshotMod.BOOMERANG_ENTITY, BoomerangRenderer::new);
-		ENTITY_RENDERERS.registerRenderer(HookshotMod.SEED_ENTITY, SeedRenderer::new);
+	private HookshotClient() {
+	}
+
+	public static void init(BusGroup modBus) {
+		ENTITY_RENDERERS.<EntityRendererProvider<HookshotEntity>>register("hook", () -> HookshotRenderer::new);
+		ENTITY_RENDERERS.<EntityRendererProvider<BoomerangEntity>>register("boomerang", () -> BoomerangRenderer::new);
+		ENTITY_RENDERERS.<EntityRendererProvider<SeedProjectile>>register("seed", () -> SeedRenderer::new);
 		ENTITY_RENDERERS.register(modBus);
 
-		modBus.addListener(HookshotClient::addRupeesPack);
+		AddPackFindersEvent.BUS.addListener(HookshotClient::addRupeesPack);
 
 		// Short "how to use it" lines under each item's name. The text lives in lang/en_us.json.
-		NeoForge.EVENT_BUS.addListener(HookshotClient::onTooltip);
+		ItemTooltipEvent.BUS.addListener(HookshotClient::onTooltip);
 	}
 
 	/**
@@ -56,13 +65,21 @@ public class HookshotClient {
 		if (event.getPackType() != PackType.CLIENT_RESOURCES) {
 			return;
 		}
-		event.addPackFinders(HookshotMod.id(RUPEES_PACK_PATH), PackType.CLIENT_RESOURCES,
-				Component.literal("Hero's Toolkit: Rupees"), PackSource.BUILT_IN, false, Pack.Position.TOP);
+		Path root = ModList.getModFileById(HookshotMod.MOD_ID).getFile().findResource("resourcepacks/rupees");
+		PackLocationInfo info = new PackLocationInfo(RUPEES_PACK_ID, Component.literal("Hero's Toolkit: Rupees"),
+				PackSource.BUILT_IN, Optional.empty());
+		Pack pack = Pack.readMetaAndCreate(info, new PathPackResources.PathResourcesSupplier(root), PackType.CLIENT_RESOURCES,
+				new PackSelectionConfig(false, Pack.Position.TOP, false));
+		if (pack == null) {
+			HookshotMod.LOGGER.warn("Couldn't load the built-in Rupees resource pack from {}", root);
+			return;
+		}
+		event.addRepositorySource(packs -> packs.accept(pack));
 		enableRupeesOnFirstLaunch();
 	}
 
 	/**
-	 * NeoForge leaves optional mod resource packs switched off. To match the Fabric version (on by default, but
+	 * Forge leaves extra mod resource packs switched off. To match the Fabric version (on by default, but
 	 * the player can turn it off), the pack is selected once, the first time the mod runs, and a marker file
 	 * in the config folder remembers that so a player's later choice to turn it off sticks.
 	 */
@@ -72,7 +89,10 @@ public class HookshotClient {
 			return;
 		}
 		Options options = Minecraft.getInstance().options;
-		if (options != null && !options.resourcePacks.contains(RUPEES_PACK_ID)) {
+		if (options == null) {
+			return; // Too early to change the selection; try again next launch.
+		}
+		if (!options.resourcePacks.contains(RUPEES_PACK_ID)) {
 			options.resourcePacks.add(RUPEES_PACK_ID);
 		}
 		try {
@@ -87,7 +107,7 @@ public class HookshotClient {
 	}
 
 	private static void addHowToUse(ItemStack stack, List<Component> lines) {
-		if (stack.is(HookshotMod.HOOKSHOT)) {
+		if (stack.is(HookshotMod.HOOKSHOT.get())) {
 			boolean travel = HookshotItem.isTravelMode(stack);
 			lines.add(gray("tooltip.heros_toolkit.hookshot.fire"));
 			lines.add(gray("tooltip.heros_toolkit.hookshot.switch"));
@@ -95,10 +115,10 @@ public class HookshotClient {
 					Component.translatable(travel ? "tooltip.heros_toolkit.mode.travel" : "tooltip.heros_toolkit.mode.fetch")
 							.withStyle(travel ? ChatFormatting.AQUA : ChatFormatting.RED))
 					.withStyle(ChatFormatting.GRAY));
-		} else if (stack.is(HookshotMod.BOOMERANG)) {
+		} else if (stack.is(HookshotMod.BOOMERANG.get())) {
 			lines.add(gray("tooltip.heros_toolkit.boomerang.use"));
 			lines.add(gray("tooltip.heros_toolkit.boomerang.info"));
-		} else if (stack.is(HookshotMod.SLINGSHOT)) {
+		} else if (stack.is(HookshotMod.SLINGSHOT.get())) {
 			lines.add(gray("tooltip.heros_toolkit.slingshot.use"));
 			lines.add(gray("tooltip.heros_toolkit.slingshot.ammo"));
 		}

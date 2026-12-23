@@ -1,6 +1,6 @@
-# NeoForge mod metadata. The placeholders are filled in from gradle.properties at build time.
+# Forge mod metadata. The ${...} placeholders are filled in from gradle.properties at build time.
 modLoader="javafml"
-loaderVersion="[1,)"
+loaderVersion="${forge_loader_range}"
 license="${mod_license}"
 issueTrackerURL="https://github.com/zacmods/heros-toolkit/issues"
 
@@ -16,15 +16,15 @@ Adventure gear for Minecraft: a hookshot that drags things to you (or zips you t
 '''
 
 [[dependencies.${mod_id}]]
-    modId="neoforge"
-    type="required"
-    versionRange="[${neo_version},)"
+    modId="forge"
+    mandatory=true
+    versionRange="[${forge_version},)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="minecraft"
-    type="required"
+    mandatory=true
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
