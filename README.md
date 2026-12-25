@@ -1,4 +1,4 @@
-# Hero's Toolkit (NeoForge, Minecraft 1.21.11)
+# Hero's Toolkit (NeoForge, Minecraft 1.21.10)
 
 Adventure gear for Minecraft: a hookshot, a boomerang, a slingshot, nine new enchantments, and rupees.
 
@@ -156,7 +156,7 @@ The project includes a GitHub Actions workflow that compiles the mod for you.
 3. Open the repo's **Actions** tab. A **build** run starts automatically on every upload
    (or click **build → Run workflow**). It takes about 3–5 minutes.
 4. When it shows a green check, open the run and download **heros-toolkit-jar** from the
-   *Artifacts* section. Inside the zip, `heros-toolkit-neoforge-1.1.0+1.21.11.jar` is the mod. (Ignore the `-sources.jar`.)
+   *Artifacts* section. Inside the zip, `heros-toolkit-neoforge-1.1.0+1.21.10.jar` is the mod. (Ignore the `-sources.jar`.)
 
 If the run fails (red X), open it, click the failed **build** step, copy the error lines, and send
 them back to me to fix.
@@ -166,7 +166,7 @@ Install a Java 21 JDK, then in this folder run `./gradlew build` (macOS/Linux) o
 (Windows). The jar appears in `build/libs/`. `./gradlew runClient` launches a test game with the mod.
 
 ## Playing it
-Install **NeoForge** (21.11.48 or newer) for Minecraft **1.21.11**, then put the jar in your `mods` folder.
+Install **NeoForge** (21.10.64 or newer) for Minecraft **1.21.10**, then put the jar in your `mods` folder.
 No other mods are needed. Works in the CurseForge app, Prism, or the NeoForge installer.
 It must be installed on both the server and the clients for multiplayer.
 
@@ -176,7 +176,7 @@ The Rupees pack is switched on the first time the mod runs. After that it rememb
 ## Publishing on CurseForge
 The mod is published at https://www.curseforge.com/minecraft/mc-mods/heros-toolkit as **ZacMods**.
 For each new version: **Files → Upload file**, choose the jar (not `-sources.jar`), Release type **Release**,
-Game version **1.21.11**, Loader **NeoForge**, Java **21**, Environment **Client** and **Server**. It has no
+Game version **1.21.10**, Loader **NeoForge**, Java **21**, Environment **Client** and **Server**. It has no
 required dependencies.
 
 ## Tweaking it

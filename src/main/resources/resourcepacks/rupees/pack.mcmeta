@@ -3,7 +3,7 @@
 		"description": {
 			"text": "Emeralds become Rupees (from Hero's Toolkit)"
 		},
-		"min_format": 71,
+		"min_format": 69,
 		"max_format": 2048
 	}
 }
