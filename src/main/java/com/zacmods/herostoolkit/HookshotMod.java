@@ -16,7 +16,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
@@ -94,10 +94,10 @@ public class HookshotMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> {
-			output.accept(HOOKSHOT);
-			output.accept(BOOMERANG);
-			output.accept(SLINGSHOT);
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
+			entries.accept(HOOKSHOT);
+			entries.accept(BOOMERANG);
+			entries.accept(SLINGSHOT);
 		});
 
 		// A chance of a Hero's Toolkit enchanted book in dungeon, temple, stronghold and other structure chests.
