@@ -8,7 +8,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -17,8 +17,8 @@ import net.minecraft.world.item.Item;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
-import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
 
 import org.slf4j.Logger;
@@ -28,8 +28,8 @@ public class HookshotMod implements ModInitializer {
 	public static final String MOD_ID = "heros_toolkit";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	public static Identifier id(String path) {
-		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	public static ResourceLocation id(String path) {
+		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
 	}
 
 	/**
@@ -106,8 +106,8 @@ public class HookshotMod implements ModInitializer {
 		// Built-in resource pack that turns emeralds into rupees (texture + name).
 		// On by default; players can switch it off under Options > Resource Packs.
 		FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(container ->
-				ResourceLoader.registerBuiltinPack(id("rupees"), container,
-						Component.literal("Hero's Toolkit: Rupees"), PackActivationType.DEFAULT_ENABLED));
+				ResourceManagerHelper.registerBuiltinResourcePack(id("rupees"), container,
+						Component.literal("Hero's Toolkit: Rupees"), ResourcePackActivationType.DEFAULT_ENABLED));
 
 		String version = FabricLoader.getInstance().getModContainer(MOD_ID)
 				.map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("?");

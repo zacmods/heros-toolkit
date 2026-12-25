@@ -3,7 +3,7 @@ package com.zacmods.herostoolkit;
 import java.util.Set;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -41,7 +41,7 @@ public final class HerosLoot {
 	}
 
 	private static ResourceKey<LootTable> vanilla(String path) {
-		return ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("minecraft", path));
+		return ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("minecraft", path));
 	}
 
 	public static void register() {

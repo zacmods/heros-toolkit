@@ -1,4 +1,4 @@
-# Hero's Toolkit (Fabric, Minecraft 1.21.11)
+# Hero's Toolkit (Fabric, Minecraft 1.21.9–1.21.10)
 
 Adventure gear for Minecraft: a hookshot, a boomerang, a slingshot, nine new enchantments, and rupees.
 
@@ -156,7 +156,7 @@ The project includes a GitHub Actions workflow that compiles the mod for you.
 3. Open the repo's **Actions** tab. A **build** run starts automatically on every upload
    (or click **build → Run workflow**). It takes about 3–5 minutes.
 4. When it shows a green check, open the run and download **heros-toolkit-jar** from the
-   *Artifacts* section. Inside the zip, `heros-toolkit-1.1.0+1.21.11.jar` is the mod. (Ignore the `-sources.jar`.)
+   *Artifacts* section. Inside the zip, `heros-toolkit-1.1.0+1.21.10.jar` is the mod. (Ignore the `-sources.jar`.)
 
 If the run fails (red X), open it, click the failed **build** step, copy the error lines, and send
 them back to me to fix.
@@ -166,14 +166,14 @@ Install a Java 21 JDK, then in this folder run `./gradlew build` (macOS/Linux) o
 (Windows). The jar appears in `build/libs/`. `./gradlew runClient` launches a test game with the mod.
 
 ## Playing it
-Install **Fabric Loader** (0.20.1+) for Minecraft **1.21.11**, then put the hookshot jar and
+Install **Fabric Loader** (0.20.1+) for Minecraft **1.21.9 or 1.21.10**, then put the hookshot jar and
 **Fabric API** in your `mods` folder. Works in the CurseForge app, Prism, or the vanilla launcher.
 It must be installed on both the server and the clients for multiplayer.
 
 ## Publishing on CurseForge
 The mod is published at https://www.curseforge.com/minecraft/mc-mods/heros-toolkit as **ZacMods**.
 For each new version: **Files → Upload file**, choose the jar (not `-sources.jar`), Release type **Release**,
-Game version **1.21.11**, Loader **Fabric**, Java **21**, Environment **Client** and **Server**, and add
+Game version **1.21.9 or 1.21.10**, Loader **Fabric**, Java **21**, Environment **Client** and **Server**, and add
 [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) as a **Required Dependency**.
 
 ## Tweaking it
