@@ -1,4 +1,4 @@
-# Hero's Toolkit (NeoForge, Minecraft 26.1)
+# Hero's Toolkit (NeoForge, Minecraft 1.21.11)
 
 Adventure gear for Minecraft: a hookshot, a boomerang, a slingshot, nine new enchantments, and rupees.
 
@@ -156,17 +156,17 @@ The project includes a GitHub Actions workflow that compiles the mod for you.
 3. Open the repo's **Actions** tab. A **build** run starts automatically on every upload
    (or click **build → Run workflow**). It takes about 3–5 minutes.
 4. When it shows a green check, open the run and download **heros-toolkit-jar** from the
-   *Artifacts* section. Inside the zip, `heros-toolkit-neoforge-1.1.0+26.1.jar` is the mod. (Ignore the `-sources.jar`.)
+   *Artifacts* section. Inside the zip, `heros-toolkit-neoforge-1.1.0+1.21.11.jar` is the mod. (Ignore the `-sources.jar`.)
 
 If the run fails (red X), open it, click the failed **build** step, copy the error lines, and send
 them back to me to fix.
 
 ### Building on your own computer instead
-Install a Java 25 JDK, then in this folder run `./gradlew build` (macOS/Linux) or `gradlew.bat build`
+Install a Java 21 JDK, then in this folder run `./gradlew build` (macOS/Linux) or `gradlew.bat build`
 (Windows). The jar appears in `build/libs/`. `./gradlew runClient` launches a test game with the mod.
 
 ## Playing it
-Install **NeoForge** (26.1.2.130 or newer) for Minecraft **26.1.2**, then put the jar in your `mods` folder.
+Install **NeoForge** (21.11.48 or newer) for Minecraft **1.21.11**, then put the jar in your `mods` folder.
 No other mods are needed. Works in the CurseForge app, Prism, or the NeoForge installer.
 It must be installed on both the server and the clients for multiplayer.
 
@@ -176,7 +176,7 @@ The Rupees pack is switched on the first time the mod runs. After that it rememb
 ## Publishing on CurseForge
 The mod is published at https://www.curseforge.com/minecraft/mc-mods/heros-toolkit as **ZacMods**.
 For each new version: **Files → Upload file**, choose the jar (not `-sources.jar`), Release type **Release**,
-Game version **26.1**, Loader **NeoForge**, Java **25**, Environment **Client** and **Server**. It has no
+Game version **1.21.11**, Loader **NeoForge**, Java **21**, Environment **Client** and **Server**. It has no
 required dependencies.
 
 ## Tweaking it
@@ -214,17 +214,25 @@ src/main/resources/resourcepacks/rupees/   the built-in Rupees pack
 ## Minecraft versions and loaders
 
 Each jar works with one Minecraft version and one mod loader. The jar name says which: NeoForge jars start with
-`heros-toolkit-neoforge-`, and every jar ends in the Minecraft version it's for.
+`heros-toolkit-neoforge-`, Forge jars with `heros-toolkit-forge-`, and every jar ends in the Minecraft version it's for.
 
-| Minecraft | Fabric branch | NeoForge branch | NeoForge version built against |
-|---|---|---|---|
-| 26.4 | `main` | `neoforge-26.4` | 26.4.1.3-beta |
-| 26.3 | `26.3` | `neoforge-26.3` | 26.3.0.119 |
-| 26.2 | `26.2` | `neoforge-26.2` | 26.2.0.95 |
-| 26.1 | `26.1` | `neoforge-26.1` | 26.1.2.130 |
+| Minecraft | Fabric branch | NeoForge branch | Forge branch | NeoForge version built against | Forge version built against |
+|---|---|---|---|---|---|
+| 26.4 | `main` | `neoforge-26.4` | `forge-26.4` | 26.4.1.3-beta | 68.0.1 (Minecraft 26.4.1) |
+| 26.3 | `26.3` | `neoforge-26.3` | `forge-26.3` | 26.3.0.119 | 66.1.13 |
+| 26.2 | `26.2` | `neoforge-26.2` | `forge-26.2` | 26.2.0.95 | 65.1.10 |
+| 26.1 | `26.1` | `neoforge-26.1` | `forge-26.1` | 26.1.2.130 | 64.1.8 (Minecraft 26.1.2) |
+| 1.21.11 | `1.21.11` | `neoforge-1.21.11` | `forge-1.21.11` | 21.11.48 | 61.2.6 |
+| 1.21.9–1.21.10 | `1.21.10` | `neoforge-1.21.10` | `forge-1.21.10` | 21.10.64 | 60.1.18 |
+
+The Fabric jar for `1.21.10` works on both 1.21.9 and 1.21.10. The NeoForge and Forge jars on that row are for 1.21.10 only:
+neither loader ever had a stable 1.21.9 release, and 1.21.10 replaced 1.21.9 a week after it came out.
+
+The 1.21.x jars need Java 21 (what Minecraft 1.21 ships with); the 26.x jars need Java 25.
 
 To build one of them, run the build on its branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
 
 The gameplay code (`HookshotEntity`, `BoomerangEntity`, `SeedProjectile`, the item classes) and all the data files are the
-same on both loaders. Only `HookshotMod`, `HerosLoot`, `HookshotClient` and the build files differ, so a gameplay fix made on a
-Fabric branch can usually be cherry-picked onto the matching NeoForge branch.
+same on every loader. Only `HookshotMod`, `HerosLoot`, `HookshotClient` and the build files differ (Forge also adds two small
+loot-modifier data files), so a gameplay fix made on a Fabric branch can usually be cherry-picked onto the matching NeoForge
+and Forge branches. The 1.21.x branches differ from 26.1 in a handful of names (see each branch's first commit).
