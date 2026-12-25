@@ -162,7 +162,7 @@ If the run fails (red X), open it, click the failed **build** step, copy the err
 them back to me to fix.
 
 ### Building on your own computer instead
-Install a Java 21 JDK, then in this folder run `./gradlew build` (macOS/Linux) or `gradlew.bat build`
+Install a Java 25 JDK (Fabric's build tools need it; the mod itself runs on Java 21), then in this folder run `./gradlew build` (macOS/Linux) or `gradlew.bat build`
 (Windows). The jar appears in `build/libs/`. `./gradlew runClient` launches a test game with the mod.
 
 ## Playing it
