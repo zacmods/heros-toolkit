@@ -4,6 +4,8 @@ plugins {
 }
 
 repositories {
+	// For the compile-only jspecify annotations below.
+	mavenCentral()
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
@@ -31,6 +33,10 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// @Nullable comes from jspecify (as on 1.21.11 and 26.x). Minecraft 1.21.10 on Fabric has no annotation
+	// library on the compile classpath, so add it for compiling only; nothing is added to the jar.
+	compileOnly "org.jspecify:jspecify:1.0.0"
 }
 
 processResources {
