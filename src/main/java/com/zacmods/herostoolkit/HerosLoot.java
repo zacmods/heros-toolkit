@@ -8,7 +8,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -36,7 +36,7 @@ public final class HerosLoot {
 	private static final ResourceKey<LootTable> TOOLKIT_BOOK = ResourceKey.create(Registries.LOOT_TABLE,
 			HookshotMod.id("chests/toolkit_book"));
 
-	private static final Set<Identifier> CHESTS = Set.of(
+	private static final Set<ResourceLocation> CHESTS = Set.of(
 			vanilla("chests/simple_dungeon"),
 			vanilla("chests/abandoned_mineshaft"),
 			vanilla("chests/desert_pyramid"),
@@ -59,8 +59,8 @@ public final class HerosLoot {
 	private HerosLoot() {
 	}
 
-	private static Identifier vanilla(String path) {
-		return Identifier.fromNamespaceAndPath("minecraft", path);
+	private static ResourceLocation vanilla(String path) {
+		return ResourceLocation.fromNamespaceAndPath("minecraft", path);
 	}
 
 	public static void register(BusGroup modBus) {

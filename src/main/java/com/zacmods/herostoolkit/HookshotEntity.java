@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
@@ -134,7 +134,7 @@ public class HookshotEntity extends Projectile {
 	}
 
 	public static SoundEvent sound(String vanillaId) {
-		return SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace(vanillaId));
+		return SoundEvent.createVariableRangeEvent(ResourceLocation.withDefaultNamespace(vanillaId));
 	}
 
 	// ------------------------------------------------------------------------------------------
