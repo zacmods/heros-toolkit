@@ -16,14 +16,17 @@ base {
 // Forge keeps it off dedicated servers because HookshotMod only calls into it when running on a client.
 sourceSets.main.java.srcDir 'src/client/java'
 
-// Mojang ships Java 25 to players from 26.1 on, so the mod targets Java 25.
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+// Minecraft 1.21 ships with Java 21, so the mod targets Java 21.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 java {
 	withSourcesJar()
 }
 
 minecraft {
+	// 1.21.x is obfuscated: use Mojang's official names, so the code reads the same as on the 26.x branches.
+	mappings channel: 'official', version: minecraft_version
+
 	runs {
 		configureEach {
 			workingDir = layout.projectDirectory.dir('run')
@@ -81,7 +84,7 @@ jar {
 
 tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'
-	options.release = 25
+	options.release = 21
 }
 
 publishing {

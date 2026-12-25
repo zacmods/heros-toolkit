@@ -58,7 +58,7 @@ public final class HookshotClient {
 		if (event.getPackType() != PackType.CLIENT_RESOURCES) {
 			return;
 		}
-		Path root = ModList.getModFileById(HookshotMod.MOD_ID).getFile().findResource("resourcepacks/rupees");
+		Path root = ModList.get().getModFileById(HookshotMod.MOD_ID).getFile().findResource("resourcepacks/rupees");
 		PackLocationInfo info = new PackLocationInfo(RUPEES_PACK_ID, Component.literal("Hero's Toolkit: Rupees"),
 				PackSource.BUILT_IN, Optional.empty());
 		Pack pack = Pack.readMetaAndCreate(info, new PathPackResources.PathResourcesSupplier(root), PackType.CLIENT_RESOURCES,
