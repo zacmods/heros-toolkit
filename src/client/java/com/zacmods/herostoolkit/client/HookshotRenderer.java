@@ -4,7 +4,7 @@ import com.zacmods.herostoolkit.HookshotEntity;
 import com.zacmods.herostoolkit.HookshotMod;
 import com.mojang.blaze3d.vertex.PoseStack;
 import org.joml.Quaternionf;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
